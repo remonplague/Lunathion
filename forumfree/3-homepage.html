@@ -1,0 +1,80 @@
+<!-- LUNATHION - HOMEPAGE: Lunathion di notte disegnata in codice (le torri del Comitium, il lungofiume, la Porta del Cuore da toccare, la linea di primaluce che accende le sette Porte); il telefono con ora, cielo, luna e allerta; il notiziario; le cronache del 15026; il Bollettino come notifiche, le ultime attivita', chi e' in citta', lo staff e gli ultimi arrivi; le quattro Case; la mappa della Mezzaluna. Stile in lun.css, script in lun.js (GitHub: remonplague/Lunathion).
+     data-lun-offset: quanto si aggiunge all'anno vero (13000: il 2026 e' il 15026, il 2027 sara' il 15027).
+     data-lun-alert: l'allerta del Comitium, da 1 a 5 (1 Quiete, 2 Vigilanza, 3 Allarme, 4 Emergenza, 5 Coprifuoco).
+     data-lun-phase: il punto delle cronache, da 1 a 5 (1 La Notte delle Porte, 2 Il Silenzio del Comitium, 3 Le Crepe, 4 Il Tavolo dei Capi, 5 L'Equinozio).
+     Le notizie del notiziario sono le righe <li> dentro <ul class="lun-news-l">. -->
+<section class="lun-hero" id="lun-land" data-lun-hero="1" data-lun-offset="13000" aria-label="Benvenuto a Lunathion">
+<div class="lun-sky" aria-hidden="true"><span class="lun-moon-sky"></span><span class="lun-aurora"></span></div>
+<div class="lun-town" data-lun-city="1" aria-hidden="true"></div>
+<canvas class="lun-motes" aria-hidden="true"></canvas>
+<span class="lun-gate-tip" aria-hidden="true">La Porta del Cuore<small>Piazza Vecchia &middot; gemma di rubino</small></span>
+<div class="lun-hero-grid">
+<div class="lun-hero-t">
+<p class="lun-k"><span>Crescent City</span><span><b data-c="y">15026</b> V.E.</span><span>GDR play by forum</span></p>
+<h1 class="lun-wm"><span>Lunathion</span><em>la citt&agrave; della mezzaluna</em></h1>
+<p class="lun-lede">Angeli sulle torri di vetro, Fae nelle ville di Cinque Rose, lupi nel Bosco della Luna, umani senza voce ai Prati di Asfodelo. Sopra tutti, la Repubblica degli Asteri e le sue telecamere. Un anno fa, nella notte del solstizio, le sette Porte di quarzo si sono accese da sole e hanno parlato in una lingua che nessuno conosce. Il Comitium dice che &egrave; stato un guasto. Tu sai che non &egrave; vero.</p>
+<div class="lun-cta"><a class="lun-btn is-main" href="/?f=65123568">Registrati in citt&agrave;</a><a class="lun-btn" href="/?f=65123565">Il Codice</a><a class="lun-btn is-ghost" href="/?f=65123569">Prenota un volto</a></div>
+<button type="button" class="lun-touch" data-lun-touch="1"><span class="lun-touch-g" aria-hidden="true"></span><span><b>Tocca la Porta</b><small>appoggia la mano sul quarzo e offri un po&rsquo; della tua primaluce</small></span></button>
+</div>
+<aside class="lun-phone" data-lun-clock="1" data-lun-sun="1" data-lun-moon="1" aria-label="Il telefono: ora, cielo e allerta di Lunathion">
+<header class="lun-ph-status"><b data-c="hm">--:--</b><span class="lun-ph-isl" aria-hidden="true"></span><span class="lun-ph-sig" aria-hidden="true"><i></i><i></i><i></i><i></i></span></header>
+<div class="lun-ph-lock"><small><i data-c="wd">&nbsp;</i> <i data-c="date">&nbsp;</i></small><b data-c="hm2">--:--</b><em><span data-c="y">15026</span> V.E. &middot; <span data-c="season">&nbsp;</span> &middot; <span data-c="part">&nbsp;</span></em></div>
+<ul class="lun-ph-notes">
+<li class="lun-alert" data-lun-alert="3"></li>
+<li data-lun-wx="1"><span class="lun-app is-wx"><i class="lun-wx-i"></i></span><span><small>Meteo &middot; Lunathion</small><b><span class="lun-wx-t">--&deg;</span> <span class="lun-wx-d">il cielo si sta caricando&hellip;</span></b></span></li>
+<li><span class="lun-app is-moon"><i class="lun-moon-i" data-moon="i"></i></span><span><small>Luna &middot; <span data-moon="p">&nbsp;</span></small><b data-moon="n">&hellip;</b></span></li>
+<li><span class="lun-app is-sun"><i class="lun-i" data-ico="sunrise"></i></span><span><small>Ora di Lunathion</small><b>Alba <span data-sun="rise">--:--</span> &middot; Tramonto <span data-sun="set">--:--</span></b></span></li>
+</ul>
+<p class="lun-ph-swipe" aria-hidden="true">scorri per sbloccare</p>
+</aside>
+</div>
+<nav class="lun-quick" aria-label="Per cominciare">
+<a href="/?f=65123565"><span class="lun-q-r" data-rune="libro"></span><span><b>Guida per chi arriva</b><small>Il Codice: la citt&agrave;, le Case, il sistema e la scheda.</small></span><i>&rarr;</i></a>
+<a href="/?f=65097464" data-lun-cal="1"><span class="lun-q-r" data-rune="primaluce"></span><span><b>Calendario di Lunathion</b><small>Giocate, turni ed eventi in corso.</small></span><i>&rarr;</i></a>
+<a href="/?f=65123570"><span class="lun-q-r" data-rune="legame"></span><span><b>Cerca compagni</b><small>Branchi, alleati, amori sbagliati e debiti da saldare.</small></span><i>&rarr;</i></a>
+</nav>
+</section>
+
+<section class="lun-news" aria-label="Il notiziario di Lunathion">
+<span class="lun-news-k"><b>LCN</b> notiziario</span>
+<div class="lun-news-v"><ul class="lun-news-l">
+<li><b>Comitium</b> Le Porte restano aperte ai turisti: &laquo;nessun pericolo&raquo;, dice il portavoce del Governatore</li>
+<li><b>Piazza Vecchia</b> Gallerie d&rsquo;arte aperte fino all&rsquo;alba per il festival d&rsquo;inverno</li>
+<li><b>Prati di Asfodelo</b> Controlli dell&rsquo;Aux raddoppiati dopo i disordini al mercato</li>
+<li><b>Pangera</b> Il fronte non si muove da settimane. La Legione chiede nuovi volontari</li>
+<li><b>Istros</b> Nebbia sul fiume: sospese le corse serali dei battelli</li>
+</ul></div>
+</section>
+
+<section class="lun-arc" aria-label="Le cronache del 15026">
+<header class="lun-sh"><span class="lun-sh-k">Lo stato della citt&agrave; &middot; lo aggiorna lo staff</span><h2>Le cronache del 15026</h2></header>
+<div class="lun-phases" data-lun-phase="3"></div>
+</section>
+
+<section class="lun-hall" aria-label="La piazza">
+<div class="lun-notices">
+<header class="lun-sh"><span class="lun-sh-k">Notifiche dal Comitium</span><h2>Il Bollettino</h2></header>
+<a class="lun-not" href="/?f=65097464"><span class="lun-not-s" aria-hidden="true">I</span><time><b>11</b>dic</time><span><em>Comitium</em><b>Le Porte sono aperte</b><small>Lunathion apre i suoi quartieri. Il quarzo ha parlato: tocca a voi capire che cosa ha detto.</small></span></a>
+<a class="lun-not" href="/?f=65123568"><span class="lun-not-s" aria-hidden="true">II</span><time><b>11</b>dic</time><span><em>Registro</em><b>Il Registro accetta schede</b><small>Prenota il volto in Prestavolti, poi scrivi la scheda: fino a sei personaggi per account.</small></span></a>
+<a class="lun-not" href="/?f=65123570"><span class="lun-not-s" aria-hidden="true">III</span><time><b>11</b>dic</time><span><em>Citt&agrave;</em><b>Cercasi branco</b><small>Famiglie Fae, branchi di lupi, congreghe e squadre della Legione: in Richieste e legami.</small></span></a>
+</div>
+<div class="lun-latest al-latest">
+<header class="lun-sh"><span class="lun-sh-k">La chat, il forum e le giocate</span><h2>Ultime attivit&agrave;</h2></header>
+<div class="wg-hub"></div>
+</div>
+<div class="lun-side">
+<div class="lun-roll"><header class="lun-sh is-s"><span class="lun-sh-k">Chi &egrave; in citt&agrave; adesso</span><h2>Per le strade <em data-lun-online-n="1">0</em></h2></header><ul class="lun-roll-l" data-lun-online="1"><li class="is-none">Le luci si accendono&hellip;</li></ul></div>
+<div class="lun-staff"><header class="lun-sh is-s"><span class="lun-sh-k">Lo staff</span><h2>Il Comitium</h2></header><div class="tc-staff-list" data-auto="1"><span class="tc-mem"><span class="tc-pic">S</span><span class="tc-mem-t"><b>Skylark</b><small>amministrazione</small></span></span></div></div>
+<div class="lun-new"><header class="lun-sh is-s"><span class="lun-sh-k">Appena registrati</span><h2>Ultimi arrivi</h2></header><ul class="lun-new-l" data-lun-new="1"><li class="is-none">Il Registro &egrave; ancora bianco.</li></ul></div>
+</div>
+</section>
+
+<section class="lun-peoples" aria-label="Le quattro Case">
+<header class="lun-sh"><span class="lun-sh-k"><b data-lun-total="1">0</b> personaggi nel Registro</span><h2>Le quattro Case</h2></header>
+<div class="lun-census" data-lun-census="1"></div>
+</section>
+
+<section class="lun-city-map" aria-label="La mappa della Mezzaluna">
+<header class="lun-sh"><span class="lun-sh-k">Sette quartieri, sette Porte, un fiume</span><h2>La mappa della Mezzaluna</h2></header>
+<div class="lun-atlas" data-lun-map="1"><p class="lun-atlas-wait">Il Comitium srotola la mappa&hellip;</p></div>
+</section>
