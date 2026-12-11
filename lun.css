@@ -4345,23 +4345,34 @@ body#board .container>.header{display:none!important}
 .lun-sh h2 em{font:400 15px/1 var(--f-display); font-style:normal; padding:6px 11px 5px; border-radius:999px; background:rgba(var(--acc-rgb),.14); color:var(--gold-text)}
 .lun-sh.is-s h2{font-size:19px!important}
 
-/* ---------- la testata: il cielo ---------- */
-.lun-hero{position:relative; margin:0 -16px 0; min-height:900px; overflow:hidden; isolation:isolate; color:#f7f6f5; background:linear-gradient(180deg, #080707 0%, #171314 30%, #2f2829 58%, #3d3536 74%, #221d1e 86%, #0a0809 100%)}
+/* ---------- la testata: la Porta del Cuore a tutta larghezza ----------
+   La citta' di notte occupa tutto lo schermo, da bordo a bordo; sopra, l'arco di quarzo della Porta del Cuore
+   (disegnato da lun.js sulle misure vere della testata) la incornicia: fuori dall'arco la citta' resta in ombra,
+   dentro c'e' la luce. In basso, la barra della citta': ora, allerta del Comitium, cielo, luna, alba e tramonto. */
+html.lun-skin body{overflow-x:clip}
+.lun-hero{position:relative; width:var(--lun-vw, 100%); height:clamp(700px, calc(100vh - 52px), 980px); margin:-14px 0 0 calc(50% - var(--lun-vw, 100%) / 2); overflow:hidden; isolation:isolate; color:#f7f6f5; background:linear-gradient(180deg, #070606 0%, #120f10 34%, #231c1d 60%, #3a2023 74%, #1b1415 86%, #080707 100%)}
 .lun-sky{position:absolute; inset:0; z-index:0; pointer-events:none}
-.lun-sky::before{content:''; position:absolute; inset:0; background:radial-gradient(ellipse 50% 22% at 50% 72%, rgba(255,186,120,.35), transparent 70%), radial-gradient(ellipse 30% 14% at 50% 76%, rgba(237,22,44,.22), transparent 70%)}
-.lun-moon-sky{position:absolute; right:13%; top:9%; width:96px; height:96px; border-radius:50%; box-shadow:inset -18px 9px 0 0 #e4dbd6; filter:drop-shadow(0 0 26px rgba(221,204,194,.6)) drop-shadow(0 0 80px rgba(229,217,210,.35)); transform:rotate(-18deg)}
-.lun-moon-sky::after{content:''; position:absolute; inset:-60px; border-radius:50%; background:radial-gradient(circle, rgba(235,225,220,.12), transparent 65%)}
-.lun-aurora{position:absolute; left:-10%; right:-10%; top:8%; height:40%; background:radial-gradient(ellipse 40% 50% at 30% 50%, rgba(238,31,52,.14), transparent 70%), radial-gradient(ellipse 35% 45% at 70% 40%, rgba(120,220,255,.08), transparent 70%); filter:blur(10px); animation:lun-aur 26s ease-in-out infinite alternate}
+.lun-sky::before{content:''; position:absolute; inset:0; background:radial-gradient(ellipse 46% 26% at 50% 76%, rgba(238,40,58,.34), transparent 72%), radial-gradient(ellipse 70% 18% at 50% 82%, rgba(255,150,120,.12), transparent 70%)}
+.lun-moon-sky{position:absolute; right:calc(50% - 250px); top:21%; width:64px; height:64px; border-radius:50%; box-shadow:inset -12px 6px 0 0 #e9e1dc; filter:drop-shadow(0 0 22px rgba(221,204,194,.55)); transform:rotate(-18deg); opacity:.9}
+.lun-moon-sky::after{content:''; position:absolute; inset:-50px; border-radius:50%; background:radial-gradient(circle, rgba(235,225,220,.1), transparent 65%)}
+.lun-aurora{position:absolute; left:-10%; right:-10%; top:10%; height:44%; background:radial-gradient(ellipse 40% 50% at 30% 50%, rgba(238,31,52,.13), transparent 70%), radial-gradient(ellipse 35% 45% at 72% 40%, rgba(238,31,52,.07), transparent 70%); filter:blur(10px); animation:lun-aur 26s ease-in-out infinite alternate}
 @keyframes lun-aur{to{transform:translateX(6%) scaleY(1.1)}}
+/* i fari del Comitium che spazzano il cielo */
+.lun-beams{position:absolute; left:0; right:0; bottom:30%; height:70%; pointer-events:none}
+.lun-beams i{position:absolute; bottom:0; left:calc(50% - 280px); width:2px; height:120%; transform-origin:50% 100%; background:linear-gradient(0deg, rgba(255,235,228,.22), rgba(255,235,228,0) 80%); filter:blur(2px); animation:lun-beam 14s ease-in-out infinite alternate}
+.lun-beams i::after{content:''; position:absolute; inset:0 -40px; background:linear-gradient(0deg, rgba(238,40,58,.06), transparent 70%); clip-path:polygon(48% 100%, 52% 100%, 100% 0, 0 0)}
+.lun-beams i:nth-child(2){left:calc(50% - 236px); animation-duration:19s; animation-delay:-6s}
+.lun-beams i:nth-child(3){left:calc(50% + 250px); animation-duration:17s; animation-delay:-11s}
+@keyframes lun-beam{0%{transform:rotate(-24deg)}100%{transform:rotate(22deg)}}
 .lun-motes{position:absolute; inset:0; z-index:4; width:100%; height:100%; pointer-events:none}
 
-/* ---------- la citta': quattro strati in parallasse ---------- */
-.lun-town{position:absolute; left:-40px; right:-40px; bottom:0; z-index:1; height:600px; pointer-events:none}
+/* ---------- la citta': quattro strati in parallasse, da bordo a bordo ---------- */
+.lun-town{position:absolute; left:-40px; right:-40px; bottom:62px; z-index:1; height:min(62%, 600px); pointer-events:none}
 .lun-sky-l{position:absolute; left:0; bottom:0; width:100%; height:100%; overflow:visible; will-change:transform}
-.lun-sky-l.is-mt path{fill:#1f1a1b; opacity:.9}
-.lun-sky-l.is-far .l-b{fill:#1c1819}
-.lun-sky-l.is-far .t-com{fill:#211c1d; stroke:rgba(222,206,196,.25); stroke-width:1}
-.lun-sky-l.is-mid .l-b{fill:#120f0f}
+.lun-sky-l.is-mt path{fill:#1d1819; opacity:.9}
+.lun-sky-l.is-far .l-b{fill:#1a1617}
+.lun-sky-l.is-far .t-com{fill:#201b1c; stroke:rgba(222,206,196,.25); stroke-width:1}
+.lun-sky-l.is-mid .l-b{fill:#110e0e}
 .lun-sky-l.is-mid .t-cyp, .lun-sky-l.is-mid .t-palm{fill:#0b0909; stroke:#0b0909}
 .lun-sky-l.is-mid .t-palm{fill:none; stroke-width:3; stroke-linecap:round}
 .l-w rect{fill:#d7c3b7}
@@ -4375,7 +4386,6 @@ body#board .container>.header{display:none!important}
 .d-neon{opacity:.85}
 .d-neon.n-r{fill:#ed162c; filter:drop-shadow(0 0 4px #ed162c)}
 .d-neon.n-c{fill:#7ff3ff; filter:drop-shadow(0 0 4px #7ff3ff)}
-/* il lungofiume */
 .n-river{opacity:1}
 .n-refl rect{opacity:.32}
 .n-refl .r-lamp{fill:#dbc9be; opacity:.4; filter:blur(1.5px)}
@@ -4385,122 +4395,116 @@ body#board .container>.header{display:none!important}
 .n-wall{fill:none; stroke:#252021; stroke-width:4}
 .n-lamps path{fill:none; stroke:#0b0909; stroke-width:3}
 .n-lamps .d-lamp{fill:#decec4; filter:drop-shadow(0 0 6px #ef2438) drop-shadow(0 0 16px rgba(238,26,47,.6))}
-/* la linea di primaluce e le Porte lungo la citta' */
 .n-ley{fill:none; stroke:rgba(222,206,196,.22); stroke-width:1.5}
 .n-ley.is-run{stroke:#ebe1dc; stroke-width:2.2; stroke-dasharray:.06 .94; stroke-dashoffset:0; filter:drop-shadow(0 0 5px #ef2539); animation:lun-ley 9s linear infinite}
 @keyframes lun-ley{to{stroke-dashoffset:-1}}
 .h-gate path{fill:none; stroke:var(--gc); stroke-width:1.6; stroke-linecap:round}
 .h-gate-a{fill:color-mix(in srgb, var(--gc) 16%, transparent); stroke:none}
 .h-gate-g{fill:var(--gc); filter:drop-shadow(0 0 4px var(--gc))}
-/* la Porta del Cuore */
-.lun-heart{pointer-events:all; cursor:pointer}
-.lun-heart .g-hit{fill:transparent}
-.lun-heart .g-aura{fill:url(#none); fill:rgba(237,22,44,.06); stroke:none; filter:blur(6px); transition:fill .6s}
-.lun-heart .g-q{fill:rgba(239,231,226,.14); stroke:rgba(242,236,233,.8); stroke-width:1.4; filter:drop-shadow(0 0 8px rgba(240,60,78,.7))}
-.lun-heart .g-in{fill:none; stroke:rgba(222,206,196,.5); stroke-width:1}
-.lun-heart .g-facet{fill:none; stroke:rgba(255,255,255,.35); stroke-width:1}
-.lun-heart .g-gem{fill:#ed162c; stroke:#eee6e1; stroke-width:1; filter:drop-shadow(0 0 8px #ed162c) drop-shadow(0 0 20px #ed162c)}
-.lun-heart .g-step{fill:none; stroke:#292424; stroke-width:5}
-.lun-heart:hover .g-q{fill:rgba(239,231,226,.24); stroke:#fff}
-.lun-heart:hover .g-aura{fill:rgba(237,22,44,.18)}
-/* toccare la Porta: tutto si accende */
-.lun-hero.is-touch .lun-heart .g-q{fill:rgba(239,231,226,.5); stroke:#fff; filter:drop-shadow(0 0 16px #fff) drop-shadow(0 0 40px #ef2539); transition:fill .3s}
-.lun-hero.is-touch .lun-heart .g-aura{fill:rgba(239,37,57,.4)}
+.h-gate .h-gate-a{transform-box:fill-box; transform-origin:center}
+
+/* ---------- l'arco: la Porta del Cuore come cornice ---------- */
+.lun-arch{position:absolute; inset:0; z-index:3; pointer-events:none}
+.lun-arch svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
+.lun-arch .a-shade{fill:rgba(6,5,5,.7)}
+.lun-arch .a-veil{fill:url(#lun-a-veil)}
+.lun-arch .a-band{fill:url(#lun-a-q); stroke:rgba(244,238,235,.55); stroke-width:1.2; filter:drop-shadow(0 0 10px rgba(240,60,78,.45)); transition:filter .6s, fill .6s}
+.lun-arch .a-edge{fill:none; stroke:rgba(244,238,235,.22); stroke-width:1}
+.lun-arch .a-vous{fill:none; stroke:rgba(255,255,255,.2); stroke-width:1}
+.lun-arch .a-facet{fill:none; stroke:rgba(255,255,255,.1); stroke-width:1}
+.lun-arch .a-step{fill:none; stroke:rgba(244,238,235,.3); stroke-width:1}
+.lun-arch .a-run{fill:none; stroke:#fff; stroke-width:2.4; stroke-linecap:round; stroke-dasharray:0 1; opacity:0; filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px #ef2539)}
+.lun-arch .a-gem{stroke:rgba(255,255,255,.75); stroke-width:1; fill:var(--gc); filter:drop-shadow(0 0 5px var(--gc)); transform-box:fill-box; transform-origin:center}
+.lun-arch .a-key{fill:#ed162c; stroke:#f4eeeb; stroke-width:1.4; filter:drop-shadow(0 0 10px #ed162c) drop-shadow(0 0 28px rgba(237,22,44,.8)); transform-box:fill-box; transform-origin:center; animation:lun-key 3.2s ease-in-out infinite}
+@keyframes lun-key{50%{filter:drop-shadow(0 0 4px #ed162c) drop-shadow(0 0 12px rgba(237,22,44,.5))}}
+.lun-arch .a-hit{fill:transparent; pointer-events:all; cursor:pointer}
+.lun-arch.is-hover .a-band{fill:url(#lun-a-q2); filter:drop-shadow(0 0 16px rgba(240,60,78,.8))}
+.lun-hero.is-touch .lun-arch .a-band{fill:url(#lun-a-q3); filter:drop-shadow(0 0 22px #fff) drop-shadow(0 0 60px #ef2539)}
+.lun-hero.is-touch .lun-arch .a-run{opacity:1; animation:lun-arun 2.4s cubic-bezier(.5,0,.3,1) both}
+@keyframes lun-arun{0%{stroke-dasharray:0 1}60%{stroke-dasharray:1 0; opacity:1}100%{stroke-dasharray:1 0; opacity:0}}
+.lun-hero.is-touch .lun-arch .a-gem{animation:lun-gatepop .8s ease both; animation-delay:calc(var(--i) * .16s)}
+.lun-hero.is-touch .lun-arch .a-shade{fill:rgba(6,5,5,.5); transition:fill .8s}
 .lun-hero.is-touch .n-ley{stroke:rgba(222,206,196,.8); filter:drop-shadow(0 0 6px #ef2539); transition:stroke .4s}
 .lun-hero.is-touch .n-ley.is-run{stroke-dasharray:.25 .75; animation-duration:1.6s}
 .lun-hero.is-touch .h-gate .h-gate-a{fill:color-mix(in srgb, var(--gc) 55%, transparent); animation:lun-gatepop .8s ease both; animation-delay:calc(var(--i) * .14s)}
 .lun-hero.is-touch .l-w .w-d{fill:#d7c3b7; opacity:.7; transition:opacity 1s .4s}
-@keyframes lun-gatepop{0%{transform:scale(.6)}50%{transform:scale(1.5)}100%{transform:scale(1)}}
-.h-gate .h-gate-a{transform-box:fill-box; transform-origin:center}
-.lun-gate-tip{position:absolute; z-index:5; left:50%; bottom:300px; transform:translate(-50%, 8px); padding:9px 14px 8px; border-radius:12px; background:rgba(14,12,13,.82); box-shadow:0 0 0 1px rgba(237,22,44,.5), 0 10px 30px rgba(0,0,0,.6); font:400 17px/1.1 var(--f-display); letter-spacing:.08em; text-transform:uppercase; color:#f4eeeb; white-space:nowrap; opacity:0; transition:opacity .3s, transform .3s; pointer-events:none; text-align:center}
+@keyframes lun-gatepop{0%{transform:scale(.6)}50%{transform:scale(1.7)}100%{transform:scale(1)}}
+.lun-gate-tip{position:absolute; z-index:7; left:50%; top:var(--tip-y, 120px); transform:translate(-50%, 8px); padding:9px 14px 8px; border-radius:12px; background:rgba(14,12,13,.86); box-shadow:0 0 0 1px rgba(237,22,44,.5), 0 10px 30px rgba(0,0,0,.6); font:400 15px/1.1 var(--f-display); letter-spacing:.1em; text-transform:uppercase; color:#f7f6f5; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .25s, transform .25s}
 .lun-gate-tip small{display:block; margin-top:4px; font:600 9px/1 var(--f-title); letter-spacing:.22em; color:#f0374a}
 .lun-gate-tip.on{opacity:1; transform:translate(-50%, 0)}
 
-/* ---------- il testo e il telefono ---------- */
-.lun-hero-grid{position:relative; z-index:6; display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:48px; align-items:start; max-width:1240px; margin:0 auto; padding:66px 52px 30px; pointer-events:none}
-.lun-hero-t, .lun-hero-t *{text-align:left!important}
-.lun-hero-grid>*{pointer-events:auto}
-.lun-k{display:flex; flex-wrap:wrap; gap:0; margin:0 0 22px!important}
+/* ---------- dentro l'arco: il nome della citta' ---------- */
+.lun-hero-c{position:absolute; left:50%; top:var(--c-top, 170px); z-index:6; width:min(var(--c-w, 760px), calc(100% - 48px)); transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; text-align:center!important; pointer-events:none}
+.lun-hero-c *{text-align:center!important}
+.lun-hero-c>*{pointer-events:auto}
+.lun-hero-c::before{content:''; position:absolute; inset:-60px -80px -40px; z-index:-1; background:radial-gradient(ellipse 50% 50% at 50% 50%, rgba(6,5,5,.66), transparent 75%); pointer-events:none}
+.lun-k{display:flex; flex-wrap:wrap; justify-content:center; gap:0; margin:0 0 20px!important}
 .lun-k span{padding:0 14px; border-left:1px solid rgba(229,217,210,.4); font:600 10px/1 var(--f-title); letter-spacing:.34em; text-transform:uppercase; color:#e3dedb}
 .lun-k span b{font-weight:700; color:#decec4}
-.lun-k span:first-child{padding-left:0; border-left:0; color:#d8c4b9}
-.lun-wm{display:flex; flex-direction:column; align-items:flex-start; gap:10px; margin:0!important; padding:0!important; border:0!important; background:none!important; text-align:left!important}
-.lun-wm span{font:400 clamp(52px, 7.4vw, 112px)/.9 var(--f-city); letter-spacing:.12em; text-transform:uppercase; background:linear-gradient(100deg,#f6f1ee 0%,#cfc6c1 22%,#fbf8f6 40%,#e8364a 58%,#9e1426 70%,#f6f1ee 88%,#cfc6c1 100%); background-size:220% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 4px 30px rgba(0,0,0,.6)); animation:lun-sheen 12s linear infinite}
+.lun-k span:first-child{padding-left:0; border-left:0; color:#f0374a}
+.lun-wm{display:flex; flex-direction:column; align-items:center; gap:12px; margin:0!important; padding:0!important; border:0!important; background:none!important}
+.lun-wm span{font:400 clamp(56px, 8.6vw, 136px)/.86 var(--f-city); letter-spacing:.14em; margin-right:-.14em; text-transform:uppercase; background:linear-gradient(100deg,#f6f1ee 0%,#cfc6c1 22%,#fbf8f6 40%,#e8364a 58%,#9e1426 70%,#f6f1ee 88%,#cfc6c1 100%); background-size:220% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 4px 30px rgba(0,0,0,.7)); animation:lun-sheen 12s linear infinite}
 @keyframes lun-sheen{to{background-position:-220% 0}}
-.lun-wm em{margin-left:.35em; font:italic 400 clamp(19px, 2vw, 28px)/1 var(--f-quote); letter-spacing:.06em; color:#ede4de; text-shadow:0 0 22px rgba(240,60,78,.6)}
-.lun-lede{max-width:590px; margin:24px 0 0!important; font:400 17px/1.75 var(--f-text); color:rgba(247,246,245,.86); text-shadow:0 1px 12px rgba(0,0,0,.8)}
-.lun-cta{display:flex; flex-wrap:wrap; gap:10px; margin:30px 0 0}
-.lun-touch{display:inline-flex; align-items:center; gap:14px; max-width:420px; margin:28px 0 0; padding:0; border:0; background:none; color:#decec4; cursor:pointer; text-align:left}
-.lun-touch-g{position:relative; flex:0 0 44px; width:44px; height:54px; border-radius:999px 999px 6px 6px; background:linear-gradient(#1a1717,#1a1717) padding-box, var(--quartz) border-box; border:1.5px solid transparent; box-shadow:0 0 18px rgba(240,60,78,.4); transition:box-shadow .3s}
+.lun-wm em{font:italic 400 clamp(19px, 2vw, 28px)/1 var(--f-quote); letter-spacing:.06em; color:#ede4de; text-shadow:0 0 22px rgba(240,60,78,.6)}
+.lun-lede{max-width:640px; margin:24px 0 0!important; font:400 16.5px/1.72 var(--f-text); color:rgba(247,246,245,.86); text-shadow:0 1px 12px rgba(0,0,0,.9)}
+.lun-cta{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:28px 0 0}
+.lun-touch{display:inline-flex; align-items:center; gap:14px; max-width:440px; margin:24px 0 0; padding:0; border:0; background:none; color:#decec4; cursor:pointer}
+.lun-touch, .lun-touch *{text-align:left!important}
+.lun-touch-g{position:relative; flex:0 0 40px; width:40px; height:50px; border-radius:999px 999px 6px 6px; background:linear-gradient(#1a1717,#1a1717) padding-box, var(--quartz) border-box; border:1.5px solid transparent; box-shadow:0 0 18px rgba(240,60,78,.5)}
 .lun-touch-g::after{content:''; position:absolute; left:50%; top:-6px; width:9px; height:9px; margin-left:-4.5px; transform:rotate(45deg); background:#ed162c; box-shadow:0 0 0 2px #110f0f, 0 0 10px #ed162c}
 .lun-touch-g::before{content:''; position:absolute; left:50%; bottom:8px; width:14px; height:18px; margin-left:-7px; border-radius:7px 7px 3px 3px; background:radial-gradient(ellipse at 50% 80%, rgba(222,206,196,.9), transparent 70%); opacity:.4; transition:opacity .3s}
 .lun-touch b{display:block; font:700 11px/1 var(--f-title); letter-spacing:.28em; text-transform:uppercase}
-.lun-touch small{display:block; margin-top:6px; font:italic 400 15.5px/1.35 var(--f-quote); letter-spacing:0; color:#c1bdba}
+.lun-touch small{display:block; margin-top:6px; font:italic 400 15px/1.35 var(--f-quote); letter-spacing:0; color:#c1bdba}
 .lun-touch:hover .lun-touch-g, .lun-hero.is-touch .lun-touch-g{box-shadow:0 0 30px rgba(239,37,57,.8), 0 0 0 4px rgba(222,206,196,.12)}
 .lun-touch:hover .lun-touch-g::before, .lun-hero.is-touch .lun-touch-g::before{opacity:1}
 .lun-hero.is-touch .lun-touch small{color:#decec4}
 
-/* il telefono: la schermata di blocco di Lunathion */
-.lun-phone{position:relative; padding:14px 14px 18px; border-radius:42px; background:linear-gradient(160deg, rgba(57,49,50,.78), rgba(19,16,16,.88) 55%, rgba(39,34,34,.86)); -webkit-backdrop-filter:blur(14px) saturate(1.2); backdrop-filter:blur(14px) saturate(1.2); box-shadow:0 0 0 1px rgba(229,217,210,.28), 0 0 0 7px rgba(14,12,13,.6), 0 0 0 8px rgba(222,206,196,.18), 0 40px 80px -30px rgba(0,0,0,.95); color:#f7f6f5; transform:rotate(1.5deg); transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.lun-phone:hover{transform:rotate(0) translateY(-4px)}
-.lun-phone, .lun-phone *{text-align:left}
-.lun-ph-status{display:flex; align-items:center; justify-content:space-between; padding:6px 14px 0}
-.lun-ph-status b{font:700 12px/1 var(--f-title); letter-spacing:.04em}
-.lun-ph-isl{width:86px; height:24px; border-radius:999px; background:#060505}
-.lun-ph-sig{display:flex; align-items:flex-end; gap:2px; height:11px}
-.lun-ph-sig i{width:3px; border-radius:1px; background:#f7f6f5}
-.lun-ph-sig i:nth-child(1){height:4px}.lun-ph-sig i:nth-child(2){height:6px}.lun-ph-sig i:nth-child(3){height:8px}.lun-ph-sig i:nth-child(4){height:11px; opacity:.4}
-.lun-ph-lock{display:flex; flex-direction:column; align-items:center; padding:20px 6px 18px; text-align:center!important}
-.lun-ph-lock *{text-align:center!important}
-.lun-ph-lock small{font:600 12px/1 var(--f-title); letter-spacing:.06em; text-transform:capitalize; color:#e6e1de}
-.lun-ph-lock small i{font-style:normal}
-.lun-ph-lock>b{margin-top:6px; font:300 76px/1 var(--f-title); letter-spacing:-.02em; background:linear-gradient(180deg, #fff, #f2ece9 60%, #e5d9d2); -webkit-background-clip:text; background-clip:text; color:transparent}
-.lun-ph-lock em{margin-top:8px; font:italic 400 14px/1.2 var(--f-quote); color:#c1bdba}
-.lun-ph-notes{display:flex; flex-direction:column; gap:7px; margin:0; padding:0; list-style:none}
-.lun-ph-notes>li{display:grid; grid-template-columns:34px minmax(0,1fr); align-items:center; gap:10px; margin:0; padding:10px 12px; border-radius:18px; background:rgba(255,255,255,.08); box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
-.lun-ph-notes>li>span:last-child small{display:block; font:700 9px/1.2 var(--f-title); letter-spacing:.14em; text-transform:uppercase; color:#bbb6b4}
-.lun-ph-notes>li>span:last-child b{display:block; margin-top:3px; font:500 13.5px/1.25 var(--f-title); color:#f7f6f5}
-.lun-ph-notes>li>span:last-child b span{font-weight:inherit}
-.lun-app{display:grid; place-items:center; width:34px; height:34px; border-radius:10px; background:linear-gradient(160deg, #851924, #292424); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-.lun-app.is-wx{background:linear-gradient(160deg, #3e78c9, #1e3c78)}
-.lun-app.is-moon{background:linear-gradient(160deg, #3c3435, #181415)}
-.lun-app.is-sun{background:linear-gradient(160deg, #e0162b, #a34e55)}
-.lun-app svg{width:19px; height:19px; fill:none; stroke:#fff; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round}
-.lun-app .lun-moon svg, .lun-app svg.lun-moon{width:20px; height:20px}
+/* ---------- la barra della citta' ---------- */
+.lun-hud{position:absolute; left:0; right:0; bottom:0; z-index:8; height:62px; border-top:1px solid rgba(244,238,235,.16); background:linear-gradient(180deg, rgba(10,8,8,.72), rgba(6,5,5,.94)); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px)}
+.lun-hud::before{content:''; position:absolute; left:0; right:0; top:-1px; height:1px; background:linear-gradient(90deg, transparent, rgba(237,22,44,.9) 50%, transparent)}
+.lun-hud, .lun-hud *{text-align:left!important}
+.lun-hud-in{display:flex; align-items:center; justify-content:space-between; gap:24px; height:100%; max-width:1320px; margin:0 auto; padding:0 34px}
+.lun-hud-t{display:flex; align-items:center; gap:14px; min-width:0}
+.lun-hud-t>b{font:300 30px/1 var(--f-title); letter-spacing:.02em; color:#f7f6f5; font-variant-numeric:tabular-nums}
+.lun-hud-t small{display:block; font:700 9px/1.2 var(--f-title); letter-spacing:.2em; text-transform:uppercase; color:#bdb6b2}
+.lun-hud-t small i{font-style:normal}
+.lun-hud-t em{display:block; margin-top:3px; font:italic 400 14px/1.2 var(--f-quote); color:#d8d1cd; white-space:nowrap}
+.lun-hud .lun-alert{display:flex; align-items:center; gap:12px; padding:7px 14px 7px 8px; border-radius:999px; background:linear-gradient(90deg, rgba(237,22,44,.24), rgba(237,22,44,.06)); box-shadow:inset 0 0 0 1px rgba(237,22,44,.4)}
+.lun-al-ic{display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:linear-gradient(160deg, #ed162c, #a0213e); box-shadow:0 0 14px rgba(237,22,44,.6)}
+.lun-al-ic svg{width:16px; height:16px; fill:none; stroke:#fff; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.lun-al-v small{display:block; font:700 8.5px/1.2 var(--f-title); letter-spacing:.16em; text-transform:uppercase; color:#f14354}
+.lun-al-v b{display:inline; font:700 13px/1.2 var(--f-title); color:#fff}
+.lun-al-v em{display:none}
+.lun-al-seg{display:flex; gap:3px}
+.lun-al-seg i{width:7px; height:7px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.lun-al-seg i.on{background:#ed162c; box-shadow:0 0 6px #ed162c}
+.lun-alert.lv-5{animation:lun-throb 1.4s ease-in-out infinite}
+.lun-hud .lun-alert:hover .lun-al-v em{display:block; position:absolute; transform:translateY(8px); max-width:300px; padding:8px 12px; border-radius:10px; background:rgba(14,12,13,.95); box-shadow:0 0 0 1px rgba(237,22,44,.4); font:italic 400 13px/1.35 var(--f-quote); color:#e4e1df}
+.lun-hud-r{display:flex; align-items:center; gap:22px}
+.lun-hud-i{display:flex; align-items:center; gap:9px}
+.lun-hud-i>i{display:grid; place-items:center; width:26px; height:26px; color:#e9e1dc}
+.lun-hud-i>i svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round}
+.lun-hud-i small{display:block; font:700 8.5px/1.2 var(--f-title); letter-spacing:.16em; text-transform:uppercase; color:#a9a19d}
+.lun-hud-i b{display:block; margin-top:2px; font:500 13px/1.2 var(--f-title); color:#f2ecea; white-space:nowrap}
+.lun-hud-i b span{font-weight:inherit}
 .lun-moon .m-d{fill:#373031; stroke:#7f7773; stroke-width:.8}
 .lun-moon .m-l{fill:#e4dbd6; stroke:none; filter:drop-shadow(0 0 3px rgba(228,219,214,.8))}
-.lun-app .lun-i, .lun-app .lun-wx-i, .lun-app .lun-moon-i{display:grid; place-items:center}
-/* l'allerta del Comitium: una notifica d'emergenza */
-.lun-ph-notes>li.lun-alert{grid-template-columns:34px minmax(0,1fr) auto; background:linear-gradient(90deg, rgba(237,22,44,.22), rgba(237,22,44,.08)); box-shadow:inset 0 0 0 1px rgba(237,22,44,.35)}
-.lun-al-ic{display:grid; place-items:center; width:34px; height:34px; border-radius:10px; background:linear-gradient(160deg, #ed162c, #a0213e)}
-.lun-al-ic svg{width:18px; height:18px; fill:none; stroke:#fff; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
-.lun-al-v small{display:block; font:700 9px/1.2 var(--f-title); letter-spacing:.14em; text-transform:uppercase; color:#f14354}
-.lun-al-v b{display:block; margin-top:3px; font:700 13.5px/1.2 var(--f-title); color:#fff}
-.lun-al-v em{display:block; margin-top:2px; font:italic 400 13px/1.3 var(--f-quote); color:#e4e1df}
-.lun-al-seg{display:flex; flex-direction:column-reverse; gap:3px}
-.lun-al-seg i{width:6px; height:6px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
-.lun-al-seg i.on{background:#ed162c; box-shadow:0 0 6px #ed162c}
-.lun-alert.lv-1, .lun-alert.lv-2{background:linear-gradient(90deg, rgba(235,26,47,.2), rgba(235,26,47,.06))!important; box-shadow:inset 0 0 0 1px rgba(235,26,47,.3)!important}
-.lun-alert.lv-1 .lun-al-ic, .lun-alert.lv-2 .lun-al-ic{background:linear-gradient(160deg, #eb1a2f, #a21624)}
-.lun-alert.lv-1 .lun-al-v small, .lun-alert.lv-2 .lun-al-v small{color:#decec4}
-.lun-alert.lv-5{animation:lun-throb 1.4s ease-in-out infinite}
-.lun-ph-swipe{margin:14px 0 0!important; font:600 9px/1 var(--f-title); letter-spacing:.3em; text-transform:uppercase; color:#98918d; text-align:center!important}
-.lun-ph-swipe::after{content:''; display:block; width:120px; height:4px; margin:10px auto 0; border-radius:999px; background:rgba(247,246,245,.6)}
 
-/* ---------- le scorciatoie in fondo alla testata ---------- */
-.lun-quick{position:absolute; left:0; right:0; bottom:0; z-index:6; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; max-width:1240px; margin:0 auto; padding:0 52px 36px}
-.lun-quick a{display:grid; grid-template-columns:46px minmax(0,1fr) auto; align-items:center; gap:14px; padding:14px 18px 14px 14px; border:1px solid rgba(229,217,210,.22); border-radius:18px; background:linear-gradient(90deg, rgba(21,18,18,.86), rgba(21,18,18,.6)); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); text-decoration:none!important; transition:transform .3s, border-color .3s, box-shadow .3s}
+/* ---------- le scorciatoie, sotto la testata ---------- */
+.lun-quick{position:relative; z-index:2; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; margin:18px 0 0; padding:0}
+.lun-quick a{display:grid; grid-template-columns:46px minmax(0,1fr) auto; align-items:center; gap:14px; padding:14px 18px 14px 14px; border:1px solid var(--line2); border-radius:18px; background:var(--panel); text-decoration:none!important; transition:transform .3s, border-color .3s, box-shadow .3s}
 .lun-quick a:hover{transform:translateY(-3px); border-color:rgba(222,206,196,.6); box-shadow:0 14px 30px -14px rgba(235,26,47,.6)}
-.lun-q-r{display:block; width:46px; height:56px; padding:14px 11px 10px; border-radius:999px 999px 8px 8px; color:#decec4; background:radial-gradient(ellipse at 50% 80%, rgba(235,26,47,.22), transparent 70%), #110f0f; box-shadow:0 0 0 1px rgba(229,217,210,.4)}
+.lun-q-r{display:block; width:46px; height:56px; padding:14px 11px 10px; border-radius:999px 999px 8px 8px; color:#decec4; background:radial-gradient(ellipse at 50% 80%, rgba(235,26,47,.22), transparent 70%), #110f0f; box-shadow:0 0 0 1px rgba(229,217,210,.3)}
 .lun-quick a:hover .lun-q-r{box-shadow:0 0 0 1px #decec4, 0 0 16px rgba(239,37,57,.6)}
 .lun-quick a:hover .lun-q-r .lun-rune{stroke-dasharray:1; animation:lun-draw 1s cubic-bezier(.6,.05,.3,1) both}
-.lun-quick b{display:block; font:400 15px/1.15 var(--f-display); letter-spacing:.1em; text-transform:uppercase; color:#f7f6f5}
-.lun-quick small{display:block; margin-top:4px; font:italic 400 15px/1.3 var(--f-quote); color:#bbb6b4}
+.lun-quick b{display:block; font:400 15px/1.15 var(--f-display); letter-spacing:.1em; text-transform:uppercase; color:var(--text-strong)}
+.lun-quick small{display:block; margin-top:4px; font:italic 400 15px/1.3 var(--f-quote); color:var(--muted)}
 .lun-quick a>i{font-style:normal; font:400 20px/1 var(--f-text); color:#d8c4b9; transition:transform .3s}
 .lun-quick a:hover>i{transform:translateX(4px)}
-@media (max-width:1000px){.lun-hero{min-height:0}.lun-hero-grid{grid-template-columns:1fr; padding:60px 26px 280px}.lun-phone{max-width:340px; transform:none}.lun-quick{position:relative; grid-template-columns:1fr; padding:0 26px 30px}.lun-town{height:420px}}
-@media (max-width:600px){.lun-wm em{margin-left:0}.lun-moon-sky{width:60px; height:60px; right:6%}}
-@media (prefers-reduced-motion:reduce){.lun-wm span, .lun-aurora, .n-ley.is-run, .n-rip, .d-beacon{animation:none}}
+@media (max-width:1100px){.lun-hud-r .lun-hud-i:nth-child(3){display:none}}
+@media (max-width:900px){.lun-hero{height:auto; min-height:760px}.lun-hud{height:auto}.lun-hud-in{flex-wrap:wrap; gap:10px 18px; padding:12px 20px}.lun-hud-r{gap:16px}.lun-quick{grid-template-columns:1fr}.lun-beams{display:none}}
+@media (max-width:600px){.lun-moon-sky{width:48px; height:48px; right:8%}.lun-hud-r .lun-hud-i:nth-child(2){display:none}}
+@media (prefers-reduced-motion:reduce){.lun-wm span, .lun-aurora, .n-ley.is-run, .n-rip, .d-beacon, .lun-beams i, .lun-arch .a-key{animation:none}}
 
 /* ---------- il notiziario: il nastro delle ultime notizie ---------- */
 .lun-news{position:relative; display:flex; align-items:stretch; margin:0 -16px; overflow:hidden; background:linear-gradient(90deg, #110f0f, #1a1717); border-top:1px solid rgba(222,206,196,.25); border-bottom:1px solid rgba(229,217,210,.2)}
@@ -4584,7 +4588,8 @@ body#board .container>.header{display:none!important}
 
 /* ---------- le quattro Case ---------- */
 .lun-peoples{margin:26px 0 0; padding:30px 32px 32px; border:1px solid var(--line2); border-radius:22px; background:var(--panel); box-shadow:inset 0 1px 0 rgba(var(--ember-rgb),.25)}
-.lun-census{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:14px}
+.lun-census{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px}
+.lun-cn.is-ms.is-zero{display:none}
 @media (max-width:1100px){.lun-census{grid-template-columns:repeat(3, minmax(0,1fr))}}
 @media (max-width:640px){.lun-census{grid-template-columns:1fr}}
 .lun-house{position:relative; display:flex; flex-direction:column; margin:0!important; padding:76px 16px 16px; border-radius:999px 999px 18px 18px; background:radial-gradient(ellipse 90% 40% at 50% 0, color-mix(in srgb, var(--hc) 22%, transparent), transparent 70%), var(--panel2); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--hc) 35%, var(--line2)); overflow:hidden; transition:transform .3s, box-shadow .3s}
@@ -4616,7 +4621,8 @@ body#board .container>.header{display:none!important}
 @media (max-width:900px){.lun-atlas{grid-template-columns:1fr}}
 
 /* ---------- Sole di Valbara: la testata diventa il tramonto sul fiume ---------- */
-html.wg-light .lun-hero{background:linear-gradient(180deg, #1c2452 0%, #6e6764 26%, #99928f 48%, #f0a77d 62%, #ee2a3e 70%, #433b3c 84%, #161313 100%)}
+html.wg-light .lun-hero{background:linear-gradient(180deg, #2b1a1c 0%, #5c3431 26%, #9a5341 46%, #e0795a 60%, #ee3a3e 70%, #3a2a2a 84%, #141111 100%)}
+html.wg-light .lun-arch .a-shade{fill:rgba(20,14,14,.5)}
 html.wg-light .lun-moon-sky{right:16%; top:42%; width:120px; height:120px; box-shadow:none; background:radial-gradient(circle, #f2ece9 0 40%, #ef2e41 60%, rgba(238,31,52,0) 71%); filter:drop-shadow(0 0 40px rgba(239,37,57,.9)); transform:none}
 html.wg-light .lun-sky::before{background:radial-gradient(ellipse 60% 30% at 70% 60%, rgba(239,47,66,.5), transparent 70%)}
 html.wg-light .lun-sky-l.is-mt path{fill:#544e4c}
@@ -4764,6 +4770,9 @@ html.wg-light .lun-map-k{background:rgba(252,250,249,.9); color:var(--muted)}
 .lun-dc-acts .lun-btn.is-main{color:#fff!important; background:var(--forge); border-color:#9e1a27}
 .lun-dc-tip{margin:16px 0 0!important; padding-top:12px; border-top:1px dashed var(--line3); font:400 13px/1.6 var(--f-text); color:var(--muted)}
 .lun-dc-tip a{color:var(--gold-text)!important; font-weight:600}
+
+
+.lun-map-art .m-lbl.is-road{font-size:9px; letter-spacing:.34em; fill:rgba(247,246,245,.16)}
 /* =====================================================================
    IL CODICE: i libri del manuale come pagine di un codice antico. Copertina con
    la runa che si traccia, i quattro libri, l'indice che segue la lettura con la
