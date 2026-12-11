@@ -592,22 +592,22 @@ var WG_CONFIG = {
      che portano il nome delle quattro Case, tre azioni ciascuno, da 0 a 4 ("Combattere: 2" nella scheda),
      Sforzo da 0 a 9, la Natura della propria specie da 0 a 4 e fino a quattro cicatrici. */
   var ATTR = [
-    ["terra", "Terra e Sangue", "corpo · forza e presenza", [
+    ["forza", "Forza", "corpo · muscoli e presenza", [
       ["combattere", "COM", "Combattere", "pugni, lame, artigli, difendere chi ti sta accanto"],
       ["sfondare", "SFO", "Sfondare", "porte, muri, ossa: la forza bruta"],
       ["comandare", "CMD", "Comandare", "ordinare, intimidire, guidare un branco"],
     ]],
-    ["cielo", "Cielo e Aria", "riflessi · occhi e movimento", [
+    ["istinto", "Istinto", "riflessi · occhi e movimento", [
       ["muoversi", "MUO", "Muoversi", "tetti, inseguimenti, voli, passi che nessuno sente"],
       ["mirare", "MIR", "Mirare", "pistole, archi, coltelli da lancio, colpi da lontano"],
       ["scrutare", "SCR", "Scrutare", "osservare, seguire tracce, accorgersi del pericolo"],
     ]],
-    ["acque", "Molte Acque", "legami · parole e correnti", [
+    ["fascino", "Fascino", "parole · persone e bugie", [
       ["persuadere", "PRS", "Persuadere", "convincere, sedurre, consolare, trattare"],
       ["legare", "LEG", "Legare", "contatti, favori, il Mercato, la gente giusta"],
       ["ingannare", "ING", "Ingannare", "mentire, travestirsi, rubare, recitare una parte"],
     ]],
-    ["fiamma", "Fiamma e Ombra", "sapere · magia e ingegno", [
+    ["ingegno", "Ingegno", "mente · sapere, congegni e magia", [
       ["studiare", "STU", "Studiare", "libri, archivi, indizi, lingue morte"],
       ["congegnare", "CON", "Congegnare", "tecnologia, serrature, telecamere, alchimia"],
       ["incanalare", "INC", "Incanalare", "magia, primaluce, il Velo e ciò che sta oltre"],
@@ -11381,7 +11381,7 @@ var WG_CONFIG = {
   /* ---------- i tiri, Forgiati nella Primaluce ----------
      [tira 3d Studiare rischiosa]   azione: un d6 per punto, conta il piu' alto
      [tira 0d Combattere disperata] con zero punti si tirano due dadi e conta il piu' basso
-     [resisti 2d Terra]             resistenza: lo Sforzo e' 6 meno il dado piu' alto
+     [resisti 2d Forza]             resistenza: lo Sforzo e' 6 meno il dado piu' alto
      [fortuna 2d]  [ingaggio 2d]    fortuna e ingaggio
      [orologio 3/6 Le guardie]      un orologio con 3 spicchi pieni su 6
      Il risultato dipende dal numero del messaggio: e' uguale per tutti e modificare il testo non lo cambia. */

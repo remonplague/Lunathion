@@ -4063,10 +4063,10 @@ html.wg-light .lun-glyph .lun-rune{color:color-mix(in srgb, var(--hc) 60%, #000)
 /* Forgiati nel Fuoco Celeste nella scheda */
 .fc-big{display:grid; gap:18px}
 .fc-attrs{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px}
-.fc-attr{--ac:#d9945e; padding:18px 18px 10px; border:1px solid var(--line2); border-radius:14px; background:var(--panel2); box-shadow:inset 0 2px 0 var(--ac)}
-.fc-attr[data-a="cielo"]{--ac:#a9c6ff}
-.fc-attr[data-a="acque"]{--ac:#5ed6cb}
-.fc-attr[data-a="fiamma"]{--ac:#dd1b2e}
+.fc-attr{--ac:#e23a4f; padding:18px 18px 10px; border:1px solid var(--line2); border-radius:14px; background:var(--panel2); box-shadow:inset 0 2px 0 var(--ac)}
+.fc-attr[data-a="istinto"]{--ac:#c9d3de}
+.fc-attr[data-a="fascino"]{--ac:#e58a6a}
+.fc-attr[data-a="ingegno"]{--ac:#d4a84f}
 .fc-attr header{display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto; column-gap:10px; margin:0 0 8px; padding:0 0 12px; border-bottom:1px solid var(--line2)}
 .fc-attr header b{font:400 19px/1 var(--f-display); letter-spacing:.12em; text-transform:uppercase; color:var(--text-strong)}
 .fc-attr header small{grid-row:2; margin-top:5px; font:italic 500 14.5px/1.2 var(--f-quote); color:var(--muted)}
@@ -4114,10 +4114,10 @@ html.wg-light .lun-glyph .lun-rune{color:color-mix(in srgb, var(--hc) 60%, #000)
 /* nei post e nei pannelli: le statistiche in piccolo */
 .fc-st{margin:12px 0 4px; text-align:left}
 .fc-mini{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:5px}
-.fc-at{--ac:#d9945e; padding:7px 6px 6px; border:1px solid var(--line2); border-radius:8px; background:var(--panel2); box-shadow:inset 0 1px 0 var(--ac)}
-.fc-at[data-a="cielo"]{--ac:#a9c6ff}
-.fc-at[data-a="acque"]{--ac:#5ed6cb}
-.fc-at[data-a="fiamma"]{--ac:#dd1b2e}
+.fc-at{--ac:#e23a4f; padding:7px 6px 6px; border:1px solid var(--line2); border-radius:8px; background:var(--panel2); box-shadow:inset 0 1px 0 var(--ac)}
+.fc-at[data-a="istinto"]{--ac:#c9d3de}
+.fc-at[data-a="fascino"]{--ac:#e58a6a}
+.fc-at[data-a="ingegno"]{--ac:#d4a84f}
 .fc-at>b{display:flex; align-items:center; justify-content:space-between; margin:0 0 5px; padding-bottom:4px; border-bottom:1px solid var(--line2); font:500 8.5px/1 var(--f-title); letter-spacing:.14em; text-transform:uppercase; color:var(--soft)}
 .fc-at>b i{font:400 11px/1 var(--f-display); font-style:normal; color:var(--ac)}
 .fc-at>span{display:flex; align-items:center; justify-content:space-between; gap:3px; padding:2px 0}
