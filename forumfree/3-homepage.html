@@ -1,4 +1,4 @@
-<!-- LUNATHION - HOMEPAGE: Lunathion di notte disegnata in codice (le torri del Comitium, il lungofiume, la Porta del Cuore da toccare, la linea di primaluce che accende le sette Porte); la Porta del Cuore gigante che incornicia la citta' a tutta larghezza; la barra della citta' con ora, allerta, cielo e luna; il notiziario; le cronache del 15026; il Bollettino come notifiche, le ultime attivita', chi e' in citta', lo staff e gli ultimi arrivi; le quattro Case; la mappa della Mezzaluna. Stile in lun.css, script in lun.js (GitHub: remonplague/Lunathion).
+<!-- LUNATHION - HOMEPAGE: Lunathion di notte disegnata in codice (le torri del Comitium, il lungofiume, la Porta del Cuore da toccare, la linea di primaluce che accende le sette Porte); la Porta del Cuore gigante che incornicia la citta' a tutta larghezza; la barra della citta' con ora, allerta, cielo e luna; il notiziario; le cronache del 15026; il Bollettino come notifiche, le ultime attivita', chi e' in citta', lo staff e gli ultimi arrivi; le quattro Case; la Mezzaluna: la mappa e, con un clic, i quartieri dove si gioca in un carosello di archi (le sezioni di gioco escono dall'elenco del forum e finiscono li'). Stile in lun.css, script in lun.js (GitHub: remonplague/Lunathion).
      data-lun-offset: quanto si aggiunge all'anno vero (13000: il 2026 e' il 15026, il 2027 sara' il 15027).
      data-lun-alert: l'allerta del Comitium, da 1 a 5 (1 Quiete, 2 Vigilanza, 3 Allarme, 4 Emergenza, 5 Coprifuoco).
      data-lun-phase: il punto delle cronache, da 1 a 5 (1 La Notte delle Porte, 2 Il Silenzio del Comitium, 3 Le Crepe, 4 Il Tavolo dei Capi, 5 L'Equinozio).
@@ -74,7 +74,11 @@
 <div class="lun-census" data-lun-census="1"></div>
 </section>
 
-<section class="lun-city-map" aria-label="La mappa della Mezzaluna">
-<header class="lun-sh"><span class="lun-sh-k">Sette quartieri, sette Porte, un fiume</span><h2>La mappa della Mezzaluna</h2></header>
-<div class="lun-atlas" data-lun-map="1"><p class="lun-atlas-wait">Il Comitium srotola la mappa&hellip;</p></div>
+<section class="lun-world" data-lun-world="1" aria-label="La Mezzaluna: la mappa e i quartieri dove si gioca">
+<header class="lun-world-h">
+<div class="lun-sh"><span class="lun-sh-k">Sette quartieri, sette Porte, un fiume</span><h2>La Mezzaluna</h2></div>
+<div class="lun-seg" role="tablist" aria-label="Come guardare la citt&agrave;"><button type="button" role="tab" data-view="map" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M4 14.5c4-3 12-3 16 0M12 3.5v6M8 6.5l8 0"/></svg>Mappa</button><button type="button" role="tab" data-view="quartieri" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9a4 4 0 0 1 8 0v11M12 20V9a4 4 0 0 1 8 0v11M2.5 20h19"/></svg>Quartieri<em data-lun-qn="1"></em></button><i class="lun-seg-pill" aria-hidden="true"></i></div>
+</header>
+<div class="lun-world-p" data-pane="map"><div class="lun-atlas" data-lun-map="1"><p class="lun-atlas-wait">Il Comitium srotola la mappa&hellip;</p></div></div>
+<div class="lun-world-p" data-pane="quartieri" hidden><div class="lun-slider" data-lun-slider="1"><p class="lun-atlas-wait">Le strade si accendono&hellip;</p></div></div>
 </section>
