@@ -1,39 +1,39 @@
-<!-- LUNATHION - HOMEPAGE: Lunathion di notte disegnata in codice (le torri del Comitium, il lungofiume, la Porta del Cuore da toccare, la linea di primaluce che accende le sette Porte); il telefono con ora, cielo, luna e allerta; il notiziario; le cronache del 15026; il Bollettino come notifiche, le ultime attivita', chi e' in citta', lo staff e gli ultimi arrivi; le quattro Case; la mappa della Mezzaluna. Stile in lun.css, script in lun.js (GitHub: remonplague/Lunathion).
+<!-- LUNATHION - HOMEPAGE: Lunathion di notte disegnata in codice (le torri del Comitium, il lungofiume, la Porta del Cuore da toccare, la linea di primaluce che accende le sette Porte); la Porta del Cuore gigante che incornicia la citta' a tutta larghezza; la barra della citta' con ora, allerta, cielo e luna; il notiziario; le cronache del 15026; il Bollettino come notifiche, le ultime attivita', chi e' in citta', lo staff e gli ultimi arrivi; le quattro Case; la mappa della Mezzaluna. Stile in lun.css, script in lun.js (GitHub: remonplague/Lunathion).
      data-lun-offset: quanto si aggiunge all'anno vero (13000: il 2026 e' il 15026, il 2027 sara' il 15027).
      data-lun-alert: l'allerta del Comitium, da 1 a 5 (1 Quiete, 2 Vigilanza, 3 Allarme, 4 Emergenza, 5 Coprifuoco).
      data-lun-phase: il punto delle cronache, da 1 a 5 (1 La Notte delle Porte, 2 Il Silenzio del Comitium, 3 Le Crepe, 4 Il Tavolo dei Capi, 5 L'Equinozio).
      Le notizie del notiziario sono le righe <li> dentro <ul class="lun-news-l">. -->
 <section class="lun-hero" id="lun-land" data-lun-hero="1" data-lun-offset="13000" aria-label="Benvenuto a Lunathion">
-<div class="lun-sky" aria-hidden="true"><span class="lun-moon-sky"></span><span class="lun-aurora"></span></div>
+<div class="lun-sky" aria-hidden="true"><span class="lun-moon-sky"></span><span class="lun-aurora"></span><span class="lun-beams"><i></i><i></i><i></i></span></div>
 <div class="lun-town" data-lun-city="1" aria-hidden="true"></div>
 <canvas class="lun-motes" aria-hidden="true"></canvas>
+<div class="lun-arch" data-lun-arch="1"></div>
 <span class="lun-gate-tip" aria-hidden="true">La Porta del Cuore<small>Piazza Vecchia &middot; gemma di rubino</small></span>
-<div class="lun-hero-grid">
-<div class="lun-hero-t">
+<div class="lun-hero-c">
 <p class="lun-k"><span>Crescent City</span><span><b data-c="y">15026</b> V.E.</span><span>GDR play by forum</span></p>
 <h1 class="lun-wm"><span>Lunathion</span><em>la citt&agrave; della mezzaluna</em></h1>
 <p class="lun-lede">Angeli sulle torri di vetro, Fae nelle ville di Cinque Rose, lupi nel Bosco della Luna, umani senza voce ai Prati di Asfodelo. Sopra tutti, la Repubblica degli Asteri e le sue telecamere. Un anno fa, nella notte del solstizio, le sette Porte di quarzo si sono accese da sole e hanno parlato in una lingua che nessuno conosce. Il Comitium dice che &egrave; stato un guasto. Tu sai che non &egrave; vero.</p>
 <div class="lun-cta"><a class="lun-btn is-main" href="/?f=65123568">Registrati in citt&agrave;</a><a class="lun-btn" href="/?f=65123565">Il Codice</a><a class="lun-btn is-ghost" href="/?f=65123569">Prenota un volto</a></div>
 <button type="button" class="lun-touch" data-lun-touch="1"><span class="lun-touch-g" aria-hidden="true"></span><span><b>Tocca la Porta</b><small>appoggia la mano sul quarzo e offri un po&rsquo; della tua primaluce</small></span></button>
 </div>
-<aside class="lun-phone" data-lun-clock="1" data-lun-sun="1" data-lun-moon="1" aria-label="Il telefono: ora, cielo e allerta di Lunathion">
-<header class="lun-ph-status"><b data-c="hm">--:--</b><span class="lun-ph-isl" aria-hidden="true"></span><span class="lun-ph-sig" aria-hidden="true"><i></i><i></i><i></i><i></i></span></header>
-<div class="lun-ph-lock"><small><i data-c="wd">&nbsp;</i> <i data-c="date">&nbsp;</i></small><b data-c="hm2">--:--</b><em><span data-c="y">15026</span> V.E. &middot; <span data-c="season">&nbsp;</span> &middot; <span data-c="part">&nbsp;</span></em></div>
-<ul class="lun-ph-notes">
-<li class="lun-alert" data-lun-alert="3"></li>
-<li data-lun-wx="1"><span class="lun-app is-wx"><i class="lun-wx-i"></i></span><span><small>Meteo &middot; Lunathion</small><b><span class="lun-wx-t">--&deg;</span> <span class="lun-wx-d">il cielo si sta caricando&hellip;</span></b></span></li>
-<li><span class="lun-app is-moon"><i class="lun-moon-i" data-moon="i"></i></span><span><small>Luna &middot; <span data-moon="p">&nbsp;</span></small><b data-moon="n">&hellip;</b></span></li>
-<li><span class="lun-app is-sun"><i class="lun-i" data-ico="sunrise"></i></span><span><small>Ora di Lunathion</small><b>Alba <span data-sun="rise">--:--</span> &middot; Tramonto <span data-sun="set">--:--</span></b></span></li>
-</ul>
-<p class="lun-ph-swipe" aria-hidden="true">scorri per sbloccare</p>
-</aside>
+<div class="lun-hud" data-lun-clock="1" data-lun-sun="1" data-lun-moon="1" aria-label="Lunathion adesso: ora, allerta, cielo">
+<div class="lun-hud-in">
+<div class="lun-hud-t"><b data-c="hm2">--:--</b><span><small><i data-c="wd">&nbsp;</i> <i data-c="date">&nbsp;</i></small><em><span data-c="y">15026</span> V.E. &middot; <span data-c="season">&nbsp;</span> &middot; <span data-c="part">&nbsp;</span></em></span></div>
+<div class="lun-alert" data-lun-alert="3"></div>
+<div class="lun-hud-r">
+<span class="lun-hud-i" data-lun-wx="1"><i class="lun-wx-i"></i><span><small>Il cielo</small><b><span class="lun-wx-t">--&deg;</span> <span class="lun-wx-d">si sta caricando&hellip;</span></b></span></span>
+<span class="lun-hud-i"><i class="lun-moon-i" data-moon="i"></i><span><small>Luna &middot; <span data-moon="p">&nbsp;</span></small><b data-moon="n">&hellip;</b></span></span>
+<span class="lun-hud-i"><i class="lun-i" data-ico="sunrise"></i><span><small>Alba e tramonto</small><b><span data-sun="rise">--:--</span> &middot; <span data-sun="set">--:--</span></b></span></span>
 </div>
+</div>
+</div>
+</section>
+
 <nav class="lun-quick" aria-label="Per cominciare">
 <a href="/?f=65123565"><span class="lun-q-r" data-rune="libro"></span><span><b>Guida per chi arriva</b><small>Il Codice: la citt&agrave;, le Case, il sistema e la scheda.</small></span><i>&rarr;</i></a>
 <a href="/?f=65097464" data-lun-cal="1"><span class="lun-q-r" data-rune="primaluce"></span><span><b>Calendario di Lunathion</b><small>Giocate, turni ed eventi in corso.</small></span><i>&rarr;</i></a>
 <a href="/?f=65123570"><span class="lun-q-r" data-rune="legame"></span><span><b>Cerca compagni</b><small>Branchi, alleati, amori sbagliati e debiti da saldare.</small></span><i>&rarr;</i></a>
 </nav>
-</section>
 
 <section class="lun-news" aria-label="Il notiziario di Lunathion">
 <span class="lun-news-k"><b>LCN</b> notiziario</span>
@@ -59,7 +59,7 @@
 <a class="lun-not" href="/?f=65123570"><span class="lun-not-s" aria-hidden="true">III</span><time><b>11</b>dic</time><span><em>Citt&agrave;</em><b>Cercasi branco</b><small>Famiglie Fae, branchi di lupi, congreghe e squadre della Legione: in Richieste e legami.</small></span></a>
 </div>
 <div class="lun-latest al-latest">
-<header class="lun-sh"><span class="lun-sh-k">La chat, il forum e le giocate</span><h2>Ultime attivit&agrave;</h2></header>
+<header class="lun-sh"><span class="lun-sh-k">Il forum e le giocate</span><h2>Ultime attivit&agrave;</h2></header>
 <div class="wg-hub"></div>
 </div>
 <div class="lun-side">
