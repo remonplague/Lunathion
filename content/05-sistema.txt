@@ -13,7 +13,7 @@ I dadi si tirano scrivendo una riga tra parentesi quadre nel post. Il forum most
 [code]
 [tira 2d Persuadere rischiosa]
 [tira 0d Combattere disperata]
-[resisti 3d Terra]
+[resisti 3d Forza]
 [fortuna 2d]
 [ingaggio 2d]
 [orologio 3/6 La pattuglia si accorge di noi]
@@ -29,13 +29,13 @@ Prima del tiro si dice quanto è pericolosa la situazione (la posizione) e quant
 Nota: Nelle giocate tra giocatori, posizione ed effetto si decidono insieme. Nelle giocate con lo staff, li decide lo staff.
 
 [b]Le azioni[/b]
-Le dodici azioni sono divise in quattro attributi, che portano il nome delle quattro Case (ma non c'entrano con la Casa del personaggio: un angelo può essere bravissimo a Ingannare). Ogni azione va da 0 a 4.
+Le dodici azioni sono divise in quattro attributi: Forza, Istinto, Fascino e Ingegno. Non hanno niente a che fare con la Casa del personaggio: un angelo può essere bravissimo a Ingannare, una strega a Combattere. Ogni azione va da 0 a 4.
 [tabella: azioni]
 - Il punteggio di un attributo è il numero delle sue azioni che hanno almeno un punto. Si usa per resistere.
 - Alla creazione si hanno sette punti: due li dà la vocazione, cinque si distribuiscono liberamente. Nessuna azione può superare 2 all'inizio.
 
 [b]Resistere[/b]
-Quando arriva una conseguenza (una ferita, una telecamera, un'accusa) si può resistere tirando l'attributo adatto: Terra e Sangue per il corpo, Cielo e Aria per i riflessi, Molte Acque per i legami e l'inganno, Fiamma e Ombra per la mente e la magia. La conseguenza si riduce o sparisce, e si prende Sforzo: 6 meno il dado più alto.
+Quando arriva una conseguenza (una ferita, una telecamera, un'accusa) si può resistere tirando l'attributo adatto: Forza per il corpo, Istinto per i riflessi e i sensi, Fascino per le parole e le bugie, Ingegno per la mente e la magia. La conseguenza si riduce o sparisce, e si prende Sforzo: 6 meno il dado più alto.
 
 [b]Sforzo e cicatrici[/b]
 Lo Sforzo va da 0 a 9 e si spende per spingersi oltre e per resistere. Quando si riempie, il personaggio crolla: esce dalla scena e prende una cicatrice (un trauma: freddo, ossessionato, paranoico, imprudente, instabile...). Alla quarta cicatrice il personaggio lascia il gioco, o cambia per sempre.
