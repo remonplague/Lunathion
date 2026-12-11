@@ -4350,7 +4350,7 @@ body#board .container>.header{display:none!important}
    (disegnato da lun.js sulle misure vere della testata) la incornicia: fuori dall'arco la citta' resta in ombra,
    dentro c'e' la luce. In basso, la barra della citta': ora, allerta del Comitium, cielo, luna, alba e tramonto. */
 html.lun-skin body{overflow-x:clip}
-.lun-hero{position:relative; width:var(--lun-vw, 100%); height:clamp(700px, calc(100vh - 52px), 980px); margin:-14px 0 0 calc(50% - var(--lun-vw, 100%) / 2); overflow:hidden; isolation:isolate; color:#f7f6f5; background:linear-gradient(180deg, #070606 0%, #120f10 34%, #231c1d 60%, #3a2023 74%, #1b1415 86%, #080707 100%)}
+.lun-hero{position:relative; z-index:5; width:var(--lun-vw, 100%); height:clamp(700px, calc(100vh - 52px), 980px); margin:-14px 0 0 calc(50% - var(--lun-vw, 100%) / 2); overflow:hidden; isolation:isolate; color:#f7f6f5; background:linear-gradient(180deg, #070606 0%, #120f10 34%, #231c1d 60%, #3a2023 74%, #1b1415 86%, #080707 100%)}
 .lun-sky{position:absolute; inset:0; z-index:0; pointer-events:none}
 .lun-sky::before{content:''; position:absolute; inset:0; background:radial-gradient(ellipse 46% 26% at 50% 76%, rgba(238,40,58,.34), transparent 72%), radial-gradient(ellipse 70% 18% at 50% 82%, rgba(255,150,120,.12), transparent 70%)}
 .lun-moon-sky{position:absolute; right:calc(50% - 250px); top:21%; width:64px; height:64px; border-radius:50%; box-shadow:inset -12px 6px 0 0 #e9e1dc; filter:drop-shadow(0 0 22px rgba(221,204,194,.55)); transform:rotate(-18deg); opacity:.9}
