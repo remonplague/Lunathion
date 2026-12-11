@@ -67,7 +67,7 @@ Quello che il Comitium non sa. Ancora.
 - Nome e Soprannome: come si chiama, e come lo chiamano gli amici.
 - Ritratto: l'indirizzo di un'immagine verticale (circa 3:4). Compare nell'arco di quarzo della scheda e nei post.
 - Volto: il nome della persona del prestavolto.
-- Specie: Umano, Mezzosangue, Fae, Angelo, Mutaforma (con l'animale: Mutaforma, lupo), Strega, Mer, Ninfa, Spiritello. La Casa la trova il forum.
+- Specie: Umano, Mezzosangue, Fae, Angelo, Mutaforma (con l'animale: Mutaforma, lupo), Strega, Mer, Ninfa, Spiritello. La Casa la trova il forum. Per i mezzosangue scrivete anche il sangue Vanir (Mezzosangue, Fae): finiranno nella sua Casa.
 - Drop: sì o no. Chi l'ha compiuto può aggiungere l'anno (Drop: sì, 15019).
 - Vocazione: una delle otto del Libro V.
 - Famiglia: la famiglia, il branco, il clan o la congrega.
