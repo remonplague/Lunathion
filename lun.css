@@ -4630,6 +4630,116 @@ html.wg-light .lun-sky-l.is-far .l-b, html.wg-light .lun-sky-l.is-far .t-com{fil
 html.wg-light .lun-sky-l.is-mid .l-b{fill:#242020}
 html.wg-light .l-w .w-g{opacity:.35}
 html.wg-light .lun-motes{opacity:.5}
+
+/* ---------- la Mezzaluna: mappa o quartieri ---------- */
+.lun-world{position:relative; margin:26px 0 0; padding:30px 32px 32px; border:1px solid var(--line2); border-radius:22px; background:var(--panel); box-shadow:inset 0 1px 0 rgba(var(--ember-rgb),.25)}
+.lun-world, .lun-world *{box-sizing:border-box}
+.lun-world-h{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin:0 0 18px}
+.lun-world-h .lun-sh{flex:1; min-width:0; margin:0}
+.lun-seg{position:relative; display:inline-flex; flex:0 0 auto; padding:4px; border-radius:999px; background:#0e0c0c; box-shadow:inset 0 0 0 1px var(--line2)}
+.lun-seg button{position:relative; z-index:1; display:inline-flex; align-items:center; gap:8px; padding:9px 16px 9px 13px; border:0; border-radius:999px; background:none; font:700 10px/1 var(--f-title); letter-spacing:.22em; text-transform:uppercase; color:#a9a19d; cursor:pointer; transition:color .3s}
+.lun-seg button svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+.lun-seg button em{margin-left:2px; padding:3px 6px 2px; border-radius:999px; background:rgba(255,255,255,.08); font:700 9px/1 var(--f-title); font-style:normal; letter-spacing:.06em}
+.lun-seg button em:empty{display:none}
+.lun-seg button.is-on{color:#fff}
+.lun-seg button:hover{color:#f4eeeb}
+.lun-seg-pill{position:absolute; z-index:0; top:4px; bottom:4px; left:0; width:var(--pw, 50%); transform:translateX(var(--px, 4px)); border-radius:999px; background:linear-gradient(180deg, #ef2e41, #a8172a); box-shadow:0 0 18px rgba(237,22,44,.45), inset 0 1px 0 rgba(255,255,255,.25); transition:transform .45s cubic-bezier(.3,1.3,.5,1), width .45s cubic-bezier(.3,1.3,.5,1)}
+.lun-seg button.is-on em{background:rgba(0,0,0,.25)}
+.lun-world-p[hidden]{display:none!important}
+.lun-world-p{animation:lun-pane .5s ease both}
+@keyframes lun-pane{from{opacity:0; transform:translateY(8px)}}
+
+/* il carosello: una Porta per sezione */
+.lun-sl-bar{display:flex; align-items:center; justify-content:space-between; gap:16px; margin:0 0 16px}
+.lun-sl-chips{display:flex; flex-wrap:wrap; gap:8px}
+.lun-sl-chips button{display:inline-flex; align-items:center; gap:8px; padding:8px 13px 7px; border:1px solid var(--line2); border-radius:999px; background:transparent; font:700 9.5px/1 var(--f-title); letter-spacing:.18em; text-transform:uppercase; color:#b9b1ad; cursor:pointer; transition:border-color .3s, color .3s, background .3s}
+.lun-sl-chips button em{font:400 13px/1 var(--f-display); font-style:normal; letter-spacing:0; color:var(--faint)}
+.lun-sl-chips button:hover{border-color:rgba(244,238,235,.5); color:#f4eeeb}
+.lun-sl-chips button.is-on{border-color:rgba(237,22,44,.7); background:rgba(237,22,44,.12); color:#fff}
+.lun-sl-chips button.is-on em{color:#f0374a}
+.lun-sl-nav{display:flex; align-items:center; gap:8px; flex:0 0 auto}
+.lun-sl-pos{margin-right:6px; font:400 13px/1 var(--f-display); letter-spacing:.1em; color:var(--faint)}
+.lun-sl-pos b{font:400 22px/1 var(--f-city); color:#f4eeeb}
+.lun-sl-nav button{display:grid; place-items:center; width:40px; height:40px; border:1px solid var(--line2); border-radius:50%; background:#0e0c0c; color:#e9e1dc; cursor:pointer; transition:border-color .3s, box-shadow .3s}
+.lun-sl-nav button svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.lun-sl-nav button:hover{border-color:#ef2e41; box-shadow:0 0 16px rgba(237,22,44,.45)}
+.lun-sl-track{display:flex; gap:16px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:none; padding:6px 2px 18px; margin:0 -2px; cursor:grab; -webkit-mask:linear-gradient(90deg, #000 0, #000 calc(100% - 60px), transparent); mask:linear-gradient(90deg, #000 0, #000 calc(100% - 60px), transparent)}
+.lun-sl-track::-webkit-scrollbar{display:none}
+.lun-sl-track.is-drag{cursor:grabbing; scroll-snap-type:none}
+.lun-sl-track.is-drag .lun-sl{pointer-events:none}
+.lun-sl-track:focus-visible{outline:2px solid rgba(237,22,44,.6); outline-offset:4px}
+.lun-sl{position:relative; flex:0 0 288px; height:468px; scroll-snap-align:start; border-radius:144px 144px 18px 18px; isolation:isolate; transition:transform .45s cubic-bezier(.2,.8,.2,1); animation:lun-slin .7s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--i) * 50ms)}
+@keyframes lun-slin{from{opacity:0; transform:translateY(16px)}}
+.lun-sl::before{content:''; position:absolute; inset:-1px; z-index:2; border-radius:inherit; padding:1px; background:linear-gradient(180deg, color-mix(in srgb, var(--gc) 70%, #fff), rgba(255,255,255,.12) 40%, color-mix(in srgb, var(--gc) 40%, transparent)); -webkit-mask:linear-gradient(#000,#000) content-box, linear-gradient(#000,#000); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; opacity:.7; transition:opacity .4s}
+.lun-sl:hover{transform:translateY(-6px)}
+.lun-sl:hover::before{opacity:1}
+.lun-sl-a{position:absolute; inset:0; display:block; overflow:hidden; border-radius:inherit; background:#110e0e; color:#f4eeeb!important; text-decoration:none!important; box-shadow:0 20px 40px -24px #000}
+.lun-sl:hover .lun-sl-a{box-shadow:0 30px 50px -24px #000, 0 0 40px -12px var(--gc)}
+.lun-sl-img{position:absolute; inset:0; background:#191414 center / cover no-repeat; filter:saturate(.7) contrast(1.06) brightness(.62); transform:scale(1.04); transition:transform 1.4s cubic-bezier(.2,.8,.2,1), filter .6s}
+.lun-sl:hover .lun-sl-img{transform:scale(1.12); filter:saturate(.95) contrast(1.06) brightness(.78)}
+.lun-sl-a::after{content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,6,6,.55) 0%, rgba(8,6,6,0) 26%, rgba(8,6,6,.25) 44%, rgba(8,6,6,.9) 66%, #0b0909 100%), radial-gradient(ellipse 90% 40% at 50% 100%, color-mix(in srgb, var(--gc) 26%, transparent), transparent 70%)}
+.lun-sl-gem{position:absolute; z-index:3; left:50%; top:14px; width:14px; height:14px; margin-left:-7px; transform:rotate(45deg); background:var(--gc); box-shadow:0 0 0 2px #110e0e, 0 0 0 3px color-mix(in srgb, var(--gc) 60%, #fff), 0 0 16px var(--gc), 0 0 34px var(--gc)}
+.lun-sl.is-new .lun-sl-gem{animation:lun-key 1.8s ease-in-out infinite}
+.lun-sl-top{position:absolute; z-index:3; left:0; right:0; top:44px; display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center!important}
+.lun-sl-no{font:400 28px/1 var(--f-city); letter-spacing:.06em; color:rgba(255,255,255,.92)}
+.lun-sl-cat{font:700 8.5px/1 var(--f-title); letter-spacing:.26em; text-transform:uppercase; color:rgba(244,238,235,.75)}
+.lun-sl-new{padding:4px 8px 3px; border-radius:999px; background:#ed162c; font:700 8px/1 var(--f-title); font-style:normal; letter-spacing:.2em; text-transform:uppercase; color:#fff; box-shadow:0 0 14px rgba(237,22,44,.6)}
+.lun-sl-body{position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; flex-direction:column; align-items:flex-start; padding:0 22px 20px; text-align:left!important}
+.lun-sl-body *{text-align:left!important}
+.lun-sl-seal{display:block; width:36px; height:44px; margin:0 0 12px; padding:12px 9px 8px; border-radius:999px 999px 7px 7px; color:var(--gc); background:rgba(14,11,11,.75); box-shadow:0 0 0 1px color-mix(in srgb, var(--gc) 55%, transparent)}
+.lun-sl-seal .lun-rune{width:100%; height:100%; stroke-width:2.2; filter:drop-shadow(0 0 4px var(--gc))}
+.lun-sl:hover .lun-sl-seal .lun-rune{stroke-dasharray:1; animation:lun-draw 1s cubic-bezier(.6,.05,.3,1) both}
+.lun-sl-k{font:700 8.5px/1.3 var(--f-title); letter-spacing:.2em; text-transform:uppercase; color:var(--gc)}
+.lun-sl-t{display:block; margin-top:6px; font:400 25px/1.05 var(--f-display); letter-spacing:.08em; text-transform:uppercase; color:#fff; text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.lun-sl-d{display:-webkit-box; margin-top:8px; overflow:hidden; -webkit-line-clamp:2; -webkit-box-orient:vertical; font:400 13.5px/1.45 var(--f-text); color:rgba(244,238,235,.78); transition:-webkit-line-clamp .3s}
+.lun-sl:hover .lun-sl-d{-webkit-line-clamp:4}
+.lun-sl-meta{display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin-top:12px}
+.lun-sl-meta i{font:600 9px/1 var(--f-title); font-style:normal; letter-spacing:.14em; text-transform:uppercase; color:#a9a19d}
+.lun-sl-meta i b{font:400 15px/1 var(--f-display); letter-spacing:0; color:#f4eeeb}
+.lun-sl-last{display:block; width:100%; margin-top:12px; padding-top:11px; border-top:1px solid color-mix(in srgb, var(--gc) 35%, rgba(255,255,255,.08))}
+.lun-sl-last small{display:block; font:700 8px/1 var(--f-title); letter-spacing:.22em; text-transform:uppercase; color:#8d8682}
+.lun-sl-last b{display:block; margin-top:5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:500 13px/1.3 var(--f-text); color:#f4eeeb}
+.lun-sl-last em{display:block; margin-top:3px; font:italic 400 13px/1.3 var(--f-quote); color:#b9b1ad}
+.lun-sl-map{position:absolute; z-index:4; left:50%; top:134px; display:inline-flex; align-items:center; gap:5px; padding:6px 10px 6px 7px; border:1px solid rgba(255,255,255,.18); border-radius:999px; background:rgba(10,8,8,.7); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); font:700 8px/1 var(--f-title); letter-spacing:.16em; text-transform:uppercase; color:#e9e1dc; cursor:pointer; opacity:0; transform:translate(-50%, -4px); transition:opacity .3s, transform .3s, border-color .3s}
+.lun-sl-map svg{width:13px; height:13px; fill:none; stroke:var(--gc); stroke-width:1.8}
+.lun-sl:hover .lun-sl-map, .lun-sl-map:focus-visible{opacity:1; transform:translate(-50%, 0)}
+.lun-sl-map:hover{border-color:var(--gc)}
+.lun-sl-prog{height:2px; margin-top:2px; border-radius:2px; background:var(--line2); overflow:hidden}
+.lun-sl-prog i{display:block; height:100%; width:0; background:linear-gradient(90deg, #8e1424, #ef2e41); box-shadow:0 0 10px rgba(237,22,44,.7); transition:width .25s}
+@media (max-width:760px){.lun-world{padding:22px 16px}.lun-world-h{flex-direction:column; align-items:stretch}.lun-sl-bar{flex-direction:column; align-items:stretch}.lun-sl{flex-basis:250px; height:440px}}
+@media (prefers-reduced-motion:reduce){.lun-sl, .lun-world-p, .lun-sl.is-new .lun-sl-gem{animation:none}.lun-sl:hover .lun-sl-img{transform:scale(1.04)}}
+html.wg-light .lun-seg{background:#efeae6}
+html.wg-light .lun-sl-nav button{background:#f6f2ef; color:#2e2829}
+
+/* ---------- il fuori gioco: un indice in tre colonne (solo in homepage, quando il carosello e' attivo) ---------- */
+ul.board.lun-dir{display:grid!important; grid-template-columns:repeat(3, minmax(0,1fr)); gap:18px; align-items:start; margin-top:26px!important}
+ul.board.lun-dir>li.lun-moved{display:none!important}
+ul.board.lun-dir>li.skin_tbl{margin:0!important; padding:6px 12px 12px!important; border:1px solid var(--line2)!important; border-radius:22px!important; background:var(--panel)!important; box-shadow:inset 0 1px 0 rgba(var(--ember-rgb),.25)!important}
+ul.board.lun-dir .mback_center{padding:16px 0 16px 58px!important}
+ul.board.lun-dir .mback_center::before{left:2px!important; top:12px!important; width:40px!important; height:52px!important; padding-bottom:10px!important; font-size:13px!important}
+ul.board.lun-dir .mback_center::after{left:58px!important; bottom:6px!important}
+ul.board.lun-dir .mtitle{font-size:18px!important; letter-spacing:.12em!important}
+ul.board.lun-dir .mtitle::after{margin-top:4px!important; font-size:14px!important; line-height:1.3!important}
+ul.board.lun-dir .big_list{display:flex!important; flex-direction:column; gap:2px!important}
+ul.board.lun-dir .big_list>li.wg-card{min-height:0!important; border-radius:14px!important; background:transparent!important; box-shadow:none!important; transform:none!important}
+ul.board.lun-dir .big_list>li.wg-card+li.wg-card{border-top:1px solid var(--line2)!important; border-radius:0 0 14px 14px!important}
+ul.board.lun-dir .big_list>li.wg-card::before, ul.board.lun-dir .big_list>li.wg-card::after, ul.board.lun-dir .big_list>li.wg-card .wg-card-top::after{display:none!important}
+ul.board.lun-dir .big_list>li.wg-card:hover{background:rgba(255,255,255,.035)!important; box-shadow:inset 2px 0 0 var(--gem)!important}
+ul.board.lun-dir .wg-card .wg-card-top{grid-template-columns:40px minmax(0,1fr); column-gap:12px; padding:12px 8px 4px!important}
+ul.board.lun-dir .lun-seal{width:38px; height:46px; padding:12px 9px 8px}
+ul.board.lun-dir .wg-card .wg-card-title{padding-top:3px!important; font-size:14.5px!important; letter-spacing:.1em!important}
+ul.board.lun-dir .wg-card .wg-card-desc{display:-webkit-box; margin-top:3px!important; overflow:hidden; -webkit-line-clamp:2; -webkit-box-orient:vertical; font-size:13px!important; line-height:1.4!important}
+ul.board.lun-dir .wg-card .wg-chips{margin-top:6px!important}
+ul.board.lun-dir .wg-card .wg-chips a{padding:5px 8px 4px!important; font-size:8px!important}
+ul.board.lun-dir .big_list>li.wg-card .wg-card-bar{gap:8px; padding:2px 8px 12px 60px!important}
+ul.board.lun-dir .wg-card .wg-card-bar::before{display:none}
+ul.board.lun-dir .wg-card .wg-ava{width:18px!important; height:18px!important}
+ul.board.lun-dir .wg-card .wg-last-title{font-size:12.5px!important}
+ul.board.lun-dir .wg-card .wg-last-who{display:none}
+ul.board.lun-dir .wg-card .wg-last-when{font-size:8px!important}
+ul.board.lun-dir .wg-card .wg-count{font-size:8px!important; letter-spacing:.12em!important}
+ul.board.lun-dir .wg-card .wg-last-empty{font-size:13px!important}
+@media (max-width:1060px){ul.board.lun-dir{grid-template-columns:1fr}}
 /* =====================================================================
    LA MAPPA DELLA MEZZALUNA: Lunathion come un medaglione art deco, l'Istros a mezzaluna,
    i sette quartieri che si accendono della loro gemma, le sette Porte sulla linea di primaluce,
@@ -4927,7 +5037,7 @@ html.wg-light .lun-man-rune{color:#bf1f2f; filter:none}
 /* i cerchi con la runa misurano quello che dicono */
 .lun-seal, .lun-q-r, .lun-ph-r, .lun-port-rune, .lun-pin i, .lun-po-rune, .lun-house-s, .fc-tal-g, .lun-touch-g{box-sizing:border-box!important}
 /* ForumFree centra il testo e restringe i div: nei blocchi della homepage si allinea a sinistra e si occupa tutta la cella */
-.lun-arc, .lun-hall, .lun-peoples, .lun-city-map, .lun-quick, .lun-news, .lun-hall *, .lun-peoples *, .lun-city-map *, .lun-quick *, .lun-news *{text-align:left}
+.lun-arc, .lun-hall, .lun-peoples, .lun-city-map, .lun-world, .lun-quick, .lun-news, .lun-hall *, .lun-peoples *, .lun-world *, .lun-city-map *, .lun-quick *, .lun-news *{text-align:left}
 .lun-house header, .lun-house header *{text-align:center!important}
 .lun-census>.lun-house, .lun-side>div, .lun-hall>div, .lun-quick>a{width:auto!important; min-width:0; margin:0!important; box-sizing:border-box}
 .lun-alm, .lun-alm *{text-align:left}

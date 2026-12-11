@@ -3993,6 +3993,14 @@ var WG_CONFIG = {
         }
         if (b.classList.contains("al-rail-home")) return;
         var t = targets[+b.getAttribute("data-i")];
+        /* le zone di gioco ora stanno nel carosello della Mezzaluna */
+        if (t && t.classList.contains("lun-moved")) {
+          var lw = q("[data-lun-world]");
+          if (lw) {
+            lw.dispatchEvent(new CustomEvent("lun-cat", { detail: t.id }));
+            t = lw;
+          }
+        }
         if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 76, behavior: "smooth" });
       });
       if (targets.length && "IntersectionObserver" in window) {
@@ -9443,7 +9451,7 @@ var WG_CONFIG = {
     65123588: "legame", 65123589: "fulmine", 65123590: "barca",
   };
   /* il colore della gemma: le Porte dei quartieri, il resto in oro di primaluce */
-  var GEM = { 65123571: "#E23A4F", 65123572: "#D4A84F", 65123573: "#3FD39B", 65123574: "#B9C8FF", 65123575: "#FFA04D", 65123576: "#D8CFB8", 65123577: "#A6AEC0", 65123578: "#4FD8E0", 65123579: "#8C9BB8", 65123580: "#C9A66B", 65123581: "#E58A6A", 65123582: "#B8E0D2", 65123583: "#D9483B" };
+  var GEM = { 65123571: "#E23A4F", 65123572: "#D4A84F", 65123573: "#3FD39B", 65123574: "#B9C8FF", 65123575: "#FFA04D", 65123576: "#D8CFB8", 65123577: "#A6AEC0", 65123578: "#4FD8E0", 65123579: "#8C9BB8", 65123580: "#C9A66B", 65123581: "#E58A6A", 65123582: "#B8E0D2", 65123583: "#D9483B", 65123584: "#E23A4F", 65123585: "#B9B1A8", 65123586: "#C9A66B", 65123587: "#8FA0C9" };
   window.LUN_GEM = GEM;
   function seals() {
     qa("li.wg-card").forEach(function (li) {
@@ -10262,8 +10270,251 @@ var WG_CONFIG = {
     window.addEventListener("resize", function () {
       apply(false);
     });
+    box.lunSelect = select;
     intro();
     apply(false);
+  }
+
+  /* ---------- la Mezzaluna: la mappa o i quartieri, a scelta ----------
+     Le sezioni di gioco escono dall'elenco del forum e diventano un carosello di archi: una Porta per
+     sezione, con la foto, la gemma del quartiere in chiave di volta, l'ultima giocata e i numeri.
+     Se lo script non parte, l'elenco originale resta dov'era. */
+  function world() {
+    function T(el) {
+      return el ? String(el.textContent || "").replace(/\s+/g, " ").trim() : "";
+    }
+    var w = q("[data-lun-world]");
+    if (!w) return;
+    var sl = q("[data-lun-slider]", w);
+    if (!sl || sl.getAttribute("data-on")) return;
+    var cats = qa("ul.board > li.wg-cat-game");
+    if (!cats.length || !q("li.wg-card", cats[0])) return;
+    sl.setAttribute("data-on", "1");
+    var S = C.sections || {},
+      slides = [],
+      groups = [];
+    cats.forEach(function (cat, ci) {
+      var name = T(q(".mtitle", cat)) || "Lunathion",
+        first = slides.length;
+      qa(".big_list > li.wg-card", cat).forEach(function (li) {
+        var id = String(li.id || "").replace(/^f/, ""),
+          a = q(".wg-card-title a", li);
+        if (!id || !a) return;
+        var cnt = [0].concat(T(q(".wg-count", li)).match(/\d+/g) || []),
+          last = q(".wg-last-title", li),
+          D = DIST.filter(function (x) {
+            return x.f === id;
+          })[0],
+          s = S["f" + id] || {};
+        slides.push({
+          id: id,
+          ci: ci,
+          cat: name,
+          n: T(a),
+          h: attr(a, "href") || "/?f=" + id,
+          d: T(q(".wg-card-desc", li)),
+          t: +cnt[1] || 0,
+          r: +cnt[2] || 0,
+          lt: last ? T(last) : "",
+          lh: last ? attr(last, "href") : "",
+          lw: T(q(".wg-last-when", li)),
+          lu: T(q(".wg-last-who a", li)),
+          on: li.classList.contains("on"),
+          img: s.img ? s.img.replace(/w=\d+/, "w=640") : "",
+          c: GEM[id] || (D && D.c) || "#E23A4F",
+          seal: SEAL[id] || "porta",
+          D: D,
+        });
+      });
+      if (slides.length > first) groups.push({ ci: ci, n: name, from: first, k: slides.length - first, el: cat });
+    });
+    if (!slides.length) return;
+    function two(n) {
+      return (n < 10 ? "0" : "") + n;
+    }
+    sl.innerHTML =
+      '<div class="lun-sl-bar"><div class="lun-sl-chips" role="toolbar" aria-label="Zone della citt&agrave;">' +
+      groups
+        .map(function (g) {
+          return '<button type="button" data-g="' + g.ci + '">' + esc(g.n) + "<em>" + g.k + "</em></button>";
+        })
+        .join("") +
+      '</div><div class="lun-sl-nav"><span class="lun-sl-pos"><b>01</b> / ' + two(slides.length) + '</span><button type="button" data-d="-1" aria-label="Indietro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-d="1" aria-label="Avanti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>' +
+      '<div class="lun-sl-track" tabindex="0" role="region" aria-label="I quartieri dove si gioca">' +
+      slides
+        .map(function (x, i) {
+          var D = x.D;
+          return (
+            '<article class="lun-sl' + (x.on ? " is-new" : "") + '" data-g="' + x.ci + '" style="--gc:' + x.c + ";--i:" + i + '">' +
+            '<a class="lun-sl-a" href="' + esc(x.h) + '">' +
+            '<span class="lun-sl-img"' + (x.img ? ' style="background-image:url(' + esc(x.img) + ')"' : "") + "></span>" +
+            '<span class="lun-sl-gem" aria-hidden="true"></span>' +
+            '<span class="lun-sl-top"><span class="lun-sl-no">' + two(i + 1) + '</span><span class="lun-sl-cat">' + esc(x.cat) + "</span>" + (x.on ? '<em class="lun-sl-new">Nuovo</em>' : "") + "</span>" +
+            '<span class="lun-sl-body">' +
+            '<span class="lun-sl-seal" aria-hidden="true">' + R(x.seal) + "</span>" +
+            (D ? '<span class="lun-sl-k">' + esc(D.k) + "</span>" : "") +
+            '<b class="lun-sl-t">' + esc(x.n) + "</b>" +
+            (x.d ? '<span class="lun-sl-d">' + esc(x.d) + "</span>" : "") +
+            '<span class="lun-sl-meta"><i><b>' + x.t + "</b> " + (x.t === 1 ? "giocata" : "giocate") + "</i><i><b>" + x.r + "</b> " + (x.r === 1 ? "risposta" : "risposte") + "</i>" + (D ? "<i>" + risk(D.r) + "</i>" : "") + "</span>" +
+            '<span class="lun-sl-last">' + (x.lt ? "<small>Ultima giocata</small><b>" + esc(x.lt) + "</b><em>" + esc([x.lu, x.lw].filter(Boolean).join(" · ")) + "</em>" : "<small>Ultima giocata</small><em>Qui tutto tace, per ora: apri tu la prima.</em>") + "</span>" +
+            "</span></a>" +
+            (D && D.path ? '<button type="button" class="lun-sl-map" data-f="' + x.id + '" title="Mostra sulla mappa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Sulla mappa</button>' : "") +
+            "</article>"
+          );
+        })
+        .join("") +
+      '</div><div class="lun-sl-prog" aria-hidden="true"><i></i></div>';
+    var qn = q("[data-lun-qn]", w);
+    if (qn) qn.textContent = slides.length;
+    /* l'elenco del forum: le sezioni di gioco ora vivono qui, il fuori gioco diventa un indice in colonne */
+    groups.forEach(function (g) {
+      g.el.classList.add("lun-moved");
+    });
+    var board = q("ul.board");
+    if (board) board.classList.add("lun-dir");
+    var track = q(".lun-sl-track", sl),
+      cards = qa(".lun-sl", sl),
+      chips = qa(".lun-sl-chips button", sl),
+      pos = q(".lun-sl-pos b", sl),
+      bar = q(".lun-sl-prog i", sl);
+    function step() {
+      return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+    }
+    function first() {
+      return Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / step())));
+    }
+    function sync() {
+      var i = first(),
+        g = cards[i] ? attr(cards[i], "data-g") : "";
+      pos.textContent = two(i + 1);
+      chips.forEach(function (b) {
+        b.classList.toggle("is-on", attr(b, "data-g") === g);
+      });
+      var max = track.scrollWidth - track.clientWidth;
+      bar.style.width = (max > 0 ? ((track.scrollLeft + track.clientWidth) / track.scrollWidth) * 100 : 100) + "%";
+    }
+    function go(i) {
+      i = Math.max(0, Math.min(cards.length - 1, i));
+      track.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: RM ? "auto" : "smooth" });
+    }
+    var raf = 0;
+    track.addEventListener(
+      "scroll",
+      function () {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(sync);
+      },
+      { passive: true },
+    );
+    sl.addEventListener("click", function (e) {
+      var t = e.target;
+      var d = t.closest("[data-d]");
+      if (d) return go(first() + (+attr(d, "data-d")) * Math.max(1, Math.floor(track.clientWidth / step()) - 1));
+      var c = t.closest(".lun-sl-chips button");
+      if (c) {
+        var g = groups.filter(function (x) {
+          return String(x.ci) === attr(c, "data-g");
+        })[0];
+        if (g) go(g.from);
+        return;
+      }
+      var m = t.closest(".lun-sl-map");
+      if (m) {
+        view("map");
+        var mb = q("[data-lun-map]", w);
+        if (mb && mb.lunSelect) mb.lunSelect(attr(m, "data-f"));
+      }
+    });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        go(first() + (e.key === "ArrowRight" ? 1 : -1));
+      }
+    });
+    /* trascinare con il mouse, come su un telefono */
+    var dr = null,
+      dragged = false;
+    track.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      dr = { x: e.clientX, l: track.scrollLeft };
+      dragged = false;
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!dr) return;
+      var dx = e.clientX - dr.x;
+      if (!dragged && Math.abs(dx) > 6) {
+        dragged = true;
+        track.classList.add("is-drag");
+      }
+      if (dragged) track.scrollLeft = dr.l - dx;
+    });
+    window.addEventListener("pointerup", function () {
+      if (!dr) return;
+      dr = null;
+      if (dragged) {
+        track.classList.remove("is-drag");
+        go(first());
+      }
+    });
+    track.addEventListener(
+      "click",
+      function (e) {
+        if (dragged) {
+          e.preventDefault();
+          e.stopPropagation();
+          dragged = false;
+        }
+      },
+      true,
+    );
+    track.addEventListener("dragstart", function (e) {
+      e.preventDefault();
+    });
+    /* il selettore Mappa / Quartieri (si ricorda la scelta) */
+    var seg = qa(".lun-seg [data-view]", w),
+      panes = qa("[data-pane]", w);
+    var pill = q(".lun-seg-pill", w);
+    function view(v) {
+      seg.forEach(function (b) {
+        var on = attr(b, "data-view") === v;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-selected", String(on));
+        if (on && pill && b.offsetWidth) {
+          pill.style.setProperty("--pw", b.offsetWidth + "px");
+          pill.style.setProperty("--px", b.offsetLeft + "px");
+        }
+      });
+      panes.forEach(function (p) {
+        p.hidden = attr(p, "data-pane") !== v;
+      });
+      w.setAttribute("data-view", v);
+      try {
+        localStorage.setItem("lun-world", v);
+      } catch (e) {}
+      if (v === "quartieri") sync();
+      else window.dispatchEvent(new Event("resize"));
+    }
+    seg.forEach(function (b) {
+      b.addEventListener("click", function () {
+        view(attr(b, "data-view"));
+      });
+    });
+    /* dalla barra laterale (III-VI): apre i quartieri sulla zona giusta */
+    w.addEventListener("lun-cat", function (e) {
+      var g = groups.filter(function (x) {
+        return x.el.id === e.detail;
+      })[0];
+      view("quartieri");
+      if (g) setTimeout(function () {
+        go(g.from);
+      }, 60);
+    });
+    var saved = "";
+    try {
+      saved = localStorage.getItem("lun-world") || "";
+    } catch (e) {}
+    view(saved === "quartieri" ? "quartieri" : "map");
+    sync();
   }
 
   /* ---------- la testata: Lunathion di notte disegnata in codice. Le torri del Comitium, cupole,
@@ -11309,6 +11560,7 @@ var WG_CONFIG = {
     census();
     arrivals();
     map();
+    world();
   }
 
   /* ---------- avvio: subito, poi quando il motore ha costruito la pagina ---------- */
