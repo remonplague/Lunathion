@@ -1,0 +1,62 @@
+Forgiati nella Primaluce|Libro V · Dadi, azioni, vocazioni, talenti
+[i]Forgiati nella Primaluce è il sistema di Lunathion: un regolamento casalingo basato su Blades in the Dark (One Seven Design, John Harper), usato secondo la licenza Creative Commons Attribuzione 3.0 e riscritto per la città. Si tirano pochi dadi a sei facce, e si racconta molto. Non serve imparare tutto subito: per cominciare bastano il tiro e le azioni.[/i]
+
+[b]Il tiro[/b]
+Quando un personaggio fa qualcosa di rischioso, si tira un numero di dadi pari al punteggio dell'azione che usa (da 0 a 4). Conta il dado più alto.
+[tabella: dadi]
+- Con zero punti si tirano due dadi e conta il più basso.
+- Due 6 sono un critico: riesci, e meglio del previsto.
+- Si può aggiungere un dado facendosi aiutare da un alleato (che prende 1 Sforzo) o spingendosi oltre (2 Sforzo).
+
+[b]I dadi nei post[/b]
+I dadi si tirano scrivendo una riga tra parentesi quadre nel post. Il forum mostra i dadi e l'esito. Il risultato dipende dal numero del messaggio: è uguale per tutti e non cambia se il post viene modificato.
+[code]
+[tira 2d Persuadere rischiosa]
+[tira 0d Combattere disperata]
+[resisti 3d Terra]
+[fortuna 2d]
+[ingaggio 2d]
+[orologio 3/6 La pattuglia si accorge di noi]
+[/code]
+Esempio: Iris vuole convincere un ausiliario a lasciarla passare. Ha Persuadere 2 e la situazione è rischiosa, quindi nel post scrive la prima riga del riquadro qui sopra. Esce un 5: ci riesce, ma con un prezzo. L'ausiliario la lascia passare, e annota il suo nome.
+
+[b]Posizione ed effetto[/b]
+Prima del tiro si dice quanto è pericolosa la situazione (la posizione) e quanto si può ottenere (l'effetto).
+- Controllata: se va male, si può riprovare in un altro modo.
+- Rischiosa: se va male, qualcosa si rompe. È la posizione normale.
+- Disperata: se va male, va molto male.
+- L'effetto può essere limitato, standard o grande. Si scrive nel tiro dopo la posizione, se serve (per esempio: tira 3d Sfondare disperata grande).
+Nota: Nelle giocate tra giocatori, posizione ed effetto si decidono insieme. Nelle giocate con lo staff, li decide lo staff.
+
+[b]Le azioni[/b]
+Le dodici azioni sono divise in quattro attributi, che portano il nome delle quattro Case (ma non c'entrano con la Casa del personaggio: un angelo può essere bravissimo a Ingannare). Ogni azione va da 0 a 4.
+[tabella: azioni]
+- Il punteggio di un attributo è il numero delle sue azioni che hanno almeno un punto. Si usa per resistere.
+- Alla creazione si hanno sette punti: due li dà la vocazione, cinque si distribuiscono liberamente. Nessuna azione può superare 2 all'inizio.
+
+[b]Resistere[/b]
+Quando arriva una conseguenza (una ferita, una telecamera, un'accusa) si può resistere tirando l'attributo adatto: Terra e Sangue per il corpo, Cielo e Aria per i riflessi, Molte Acque per i legami e l'inganno, Fiamma e Ombra per la mente e la magia. La conseguenza si riduce o sparisce, e si prende Sforzo: 6 meno il dado più alto.
+
+[b]Sforzo e cicatrici[/b]
+Lo Sforzo va da 0 a 9 e si spende per spingersi oltre e per resistere. Quando si riempie, il personaggio crolla: esce dalla scena e prende una cicatrice (un trauma: freddo, ossessionato, paranoico, imprudente, instabile...). Alla quarta cicatrice il personaggio lascia il gioco, o cambia per sempre.
+- Lo Sforzo scende tra un incarico e l'altro, sfogandosi con il proprio vizio (il campo Sfogo).
+- Lo staff può sempre chiedere di aggiornare Sforzo e cicatrici nella scheda.
+
+[b]La Natura[/b]
+La Natura è la traccia della propria specie (Tenacia per gli umani, Furia per i Fae, Bestia per i mutaforma e così via, come spiega il Libro III). Si segna 1 Natura per usare il proprio dono oltre il normale: un dado in più, o un effetto maggiore. A 4 la Natura presenta il conto, e la scena cambia.
+
+[b]Le vocazioni[/b]
+La vocazione è che cosa fa il personaggio in città. Dà due punti in due azioni e i talenti tra cui scegliere. Non dipende dalla specie.
+[tabella: vocazioni]
+
+[b]I talenti[/b]
+Ogni personaggio comincia con due talenti della sua vocazione. Nella scheda basta scrivere il nome: il forum aggiunge effetto e frequenza. Un talento di un'altra vocazione si può prendere più avanti, con l'avanzamento.
+[tabella: talenti]
+
+[b]Gli orologi[/b]
+Un orologio è un cerchio diviso in spicchi (4, 6 o 8) che misura qualcosa che sta per succedere: una pattuglia che arriva, un'indagine che si chiude, una breccia che si apre. Si riempie con le conseguenze e con il tempo. Si mostra nel post con la riga dell'orologio, come nel riquadro dei dadi: il forum lo disegna, con gli spicchi pieni.
+
+[b]Avanzamento[/b]
+- Ogni quattro giocate concluse il personaggio guadagna un punto azione (massimo 4) oppure un nuovo talento.
+- Il Grado lo alza lo staff, quando la storia lo giustifica.
+- Il Drop si compie in una giocata dedicata e cambia la scheda: se ne parla con lo staff.

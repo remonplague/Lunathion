@@ -1,0 +1,87 @@
+La scheda|Libro VI · Come si scrive, con il modello
+[i]Ogni abitante di Lunathion è schedato dalla Repubblica, e anche il tuo personaggio. La scheda si apre come nuova discussione in Schede in revisione: il titolo è il nome del personaggio, il testo è il modello qui sotto, compilato. Il forum legge i campi e impagina da solo il documento d'identità.[/i]
+
+[b]Prima di cominciare[/b]
+- Prenota il volto in Prestavolti, e controlla che non sia già preso.
+- Leggi almeno il Libro I e il Libro III: dove sei, chi sei.
+- Scegli la vocazione e due talenti dal Libro V.
+- Ogni account può avere fino a sei personaggi.
+
+[b]Il modello[/b]
+[code]
+Nome: 
+Soprannome: 
+Ritratto: https://...
+Volto: 
+Specie: 
+Drop: no
+Vocazione: 
+Famiglia: 
+Professione: 
+Grado: 1
+Età: 
+Quartiere: 
+Legame: 
+Mentore: 
+Sfogo: 
+Citazione: 
+Interpretato da: 
+
+Combattere: 0
+Sfondare: 0
+Comandare: 0
+Muoversi: 0
+Mirare: 0
+Scrutare: 0
+Persuadere: 0
+Legare: 0
+Ingannare: 0
+Studiare: 0
+Congegnare: 0
+Incanalare: 0
+Sforzo: 0
+Natura: 0
+Cicatrici: nessuna
+Talenti: 
+Doni: 
+Equipaggiamento: 
+Moodboard: https://..., https://...
+
+[b]Aspetto[/b]
+Come lo si riconosce in mezzo alla folla di Piazza Vecchia.
+
+[b]Carattere[/b]
+Come si comporta, che cosa vuole, di che cosa ha paura.
+
+[b]Storia[/b]
+Da dove viene, e come è arrivato a Lunathion nel 15026.
+
+[b]Segreti[/b]
+Quello che il Comitium non sa. Ancora.
+
+[b]Legami[/b]
+- Nome di un personaggio: che cosa sono l'uno per l'altro
+[/code]
+
+[b]I campi, uno per uno[/b]
+- Nome e Soprannome: come si chiama, e come lo chiamano gli amici.
+- Ritratto: l'indirizzo di un'immagine verticale (circa 3:4). Compare nell'arco di quarzo della scheda e nei post.
+- Volto: il nome della persona del prestavolto.
+- Specie: Umano, Mezzosangue, Fae, Angelo, Mutaforma (con l'animale: Mutaforma, lupo), Strega, Mer, Ninfa, Spiritello. La Casa la trova il forum.
+- Drop: sì o no. Chi l'ha compiuto può aggiungere l'anno (Drop: sì, 15019).
+- Vocazione: una delle otto del Libro V.
+- Famiglia: la famiglia, il branco, il clan o la congrega.
+- Professione: che lavoro fa (o che cosa finge di fare).
+- Grado: da 1 a 5, di solito 1 o 2 all'inizio.
+- Quartiere: dove vive.
+- Legame: la persona più importante della sua vita, se c'è.
+- Sfogo: il vizio con cui scarica lo Sforzo (gioco, alcol, corse, preghiera, risse, shopping...).
+- Le dodici azioni: sette punti in tutto, due dati dalla vocazione, nessuna sopra 2.
+- Natura: si comincia da 0.
+- Talenti: i nomi di due talenti, separati da una virgola.
+- Doni: i poteri del personaggio, separati da una virgola (per gli umani, le risorse: soldi, contatti, armi).
+- Moodboard: gli indirizzi di alcune immagini, separati da una virgola. Diventano i fotogrammi delle telecamere.
+Consiglio: Le righe che non servono si possono cancellare. Se un campo non c'è, il forum semplicemente non lo mostra.
+
+[b]Dopo la consegna[/b]
+Lo staff legge la scheda e risponde nella discussione, con le eventuali correzioni. Quando è tutto a posto la sposta in Schede approvate: da quel momento il personaggio compare nel Registro, nelle Case in homepage e in Chi scrive? quando apri una giocata.

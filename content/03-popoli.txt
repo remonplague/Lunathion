@@ -1,0 +1,44 @@
+Popoli e Case|Libro III · Specie, Case, Drop e Natura
+[i]A Lunathion convivono creature che hanno poco in comune, tranne la città e la paura degli Asteri. Questo libro spiega chi si può interpretare, a quale Casa appartiene e che cosa costa il suo potere. Nella scheda, la specie si scrive nel campo Specie: la Casa la trova il forum da solo.[/i]
+
+[b]Le quattro Case[/b]
+La Repubblica ha diviso i suoi abitanti in quattro Case molto tempo fa. Ogni Casa ha i suoi riti, i suoi seggi e le sue antiche rivalità con le altre. Le Case non sono famiglie e non sono partiti: sono il posto che il mondo ti assegna appena nasci.
+[tabella: case]
+Nota: Gli spiritelli sono stati cacciati dalla Casa di Cielo e Aria dopo la Caduta, per aver combattuto con gli angeli ribelli. I mezzosangue appartengono alla Casa del genitore che li riconosce, quando li riconosce.
+
+[b]Le specie[/b]
+- Umani: senza magia, con vite brevi e pochi diritti. Sono la maggioranza in Pangera e una minoranza rumorosa a Lunathion. Hanno tecnologia, testardaggine e nulla da perdere.
+- Mezzosangue: figli di un umano e di un Vanir. A volte hanno il potere del genitore, a volte solo il suo aspetto, a volte niente. Non stanno mai del tutto da una parte.
+- Fae: eleganti, longevi, legati alle famiglie e ai titoli. La loro magia è elementale (fuoco, ombra, luce, acqua, aria) e diversa da famiglia a famiglia.
+- Angeli: i Malakim, con le ali e una forza fuori dal comune. Servono quasi tutti nella Legione. Pochi hanno il dono della tempesta. Molti ricordano ancora la Caduta.
+- Mutaforma: lupi, leoni, falchi, volpi, serpenti e molte altre forme. Vivono in branchi, clan e famiglie. Il lupo è il più comune a Lunathion, e il più rispettato.
+- Streghe: congreghe antiche, medicina e incantesimi. Le medstreghe lavorano negli ospedali e nelle cliniche di tutta la città.
+- Mer: il popolo del fiume e del mare, con una forma per l'acqua e una per la terra. Rispondono alla Corte Azzurra.
+- Ninfe: driadi, naiadi e spiriti dei luoghi. Il loro potere viene da un posto preciso (un albero, una sorgente, un'ansa del fiume) e lontano da lì si affievolisce.
+- Spiritelli: creature fatte di un elemento (fuoco, acqua, aria, terra), piccole e orgogliose. Senza una Casa, dopo la Caduta.
+- Vampyr: venuti quasi tutti da Pangera, rari a Lunathion. Si nutrono di sangue e di vecchi segreti.
+- Daemonaki: chi ha sangue di Hel nelle vene, poco o tanto. Vivono ai margini, sorvegliati.
+Importante: Vampyr, daemonaki, negromanti e specie diverse da queste si possono interpretare solo dopo averne parlato con lo staff in Bacheca.
+
+[b]Il Drop[/b]
+Ogni Vanir, prima o poi, compie il Drop: un rito che lo porta fino al fondo del proprio potere e lo fa tornare indietro immortale. Si fa con un'ancora, qualcuno di fidato che ti aspetta e ti richiama. Senza ancora non si torna.
+- Il Drop si compie di solito tra i venti e i trent'anni, ma c'è chi lo rimanda per tutta la vita.
+- Dopo il Drop il potere smette di crescere: il livello raggiunto è quello per sempre.
+- Una parte del potere resta alla Repubblica, che lo trasforma in primaluce.
+- Nella scheda si scrive Drop: sì oppure Drop: no. Chi lo compie in gioco lo fa in una giocata dedicata, d'accordo con lo staff.
+
+[b]Il grado di potere[/b]
+Il campo Grado (da 1 a 5) dice quanto pesa il personaggio nel mondo: la forza del suo dono, la sua fama, il rispetto che ottiene entrando in una stanza. Non è il livello di un videogioco, ma lo staff lo alza quando la storia lo giustifica.
+- Grado 1, Comune: la maggior parte della gente.
+- Grado 2, Notevole: qualcuno che si fa notare nel suo quartiere.
+- Grado 3, Potente: un nome che gira, un potere che fa paura.
+- Grado 4, Temibile: pochi in città, tutti conosciuti dal Comitium.
+- Grado 5, Leggendario: solo con l'approvazione dello staff, e di solito con un prezzo.
+Consiglio: Si comincia quasi sempre con Grado 1 o 2. Un personaggio forte è più bello da giocare se ci arriva.
+
+[b]La Natura[/b]
+Ogni specie ha una traccia da 0 a 4 che misura quanto il personaggio sta forzando ciò che è. Si riempie quando si chiede al proprio dono più di quanto dovrebbe dare; a 4 la Natura presenta il conto. Si svuota con il riposo, tra un incarico e l'altro.
+[tabella: nature]
+
+[b]Liberi e schiavi[/b]
+La Repubblica conosce ancora la schiavitù: per debito, per condanna, per una ribellione persa. Gli schiavi portano un marchio che nessuno può togliere senza il permesso del padrone. È una parte dura del mondo di Lunathion, e la trattiamo con rispetto: chi vuole un personaggio schiavo, o ex schiavo, ne parla prima con lo staff.
