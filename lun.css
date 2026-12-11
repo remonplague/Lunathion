@@ -4200,6 +4200,33 @@ html.wg-light .lun-mrz{background:rgba(23,20,21,.05); color:rgba(23,20,21,.5)}
 html.wg-light .lun-port-arch{box-shadow:0 0 0 1px rgba(0,0,0,.2), 0 0 0 8px #fcfbfb, 0 0 0 9px rgba(191,31,47,.25), 0 20px 30px -18px rgba(60,45,30,.5)}
 @media (max-width:900px){.lun-id-holo{width:64px; height:64px; right:16px; top:16px}.lun-mrz{font-size:10px}}
 @media (prefers-reduced-motion:reduce){.lun-id-holo, .lun-port-arch{animation:none}}
+
+/* ---------- i dadi nei post: [tira], [resisti], [fortuna], [ingaggio], [orologio] ---------- */
+.lun-roll{--k:#e8364a; display:inline-flex; align-items:center; flex-wrap:wrap; gap:8px 14px; margin:8px 2px; padding:10px 18px 10px 10px; vertical-align:middle; border-radius:14px; background:linear-gradient(90deg, color-mix(in srgb, var(--k) 16%, #141111), #141111 72%); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--k) 45%, transparent), inset 3px 0 0 var(--k); text-align:left!important}
+.lun-roll *{text-align:left!important}
+.lun-roll.is-crit{--k:#f4eeeb}
+.lun-roll.is-ok{--k:#3fd39b}
+.lun-roll.is-mid{--k:#ffa04d}
+.lun-roll.is-ko{--k:#ef2e41}
+.lun-roll .lun-dice{display:inline-flex; gap:5px}
+.lun-roll .lun-die{display:grid; place-items:center; width:30px; height:30px; border-radius:8px; background:linear-gradient(160deg, #2a2425, #171313); box-shadow:inset 0 0 0 1px rgba(255,255,255,.14); font:400 16px/1 var(--f-display); font-style:normal; color:#a9a19d}
+.lun-roll .lun-die.is-keep{background:linear-gradient(160deg, #f7f3f1, #d3ccc8); color:#141111; box-shadow:0 0 14px color-mix(in srgb, var(--k) 60%, transparent), inset 0 -3px 0 rgba(0,0,0,.18); transform:rotate(-6deg)}
+.lun-roll.is-crit .lun-die.is-six{background:linear-gradient(160deg, #ef2e41, #8e1424); color:#fff; box-shadow:0 0 16px rgba(237,22,44,.8)}
+.lun-roll-t{display:grid; gap:3px}
+.lun-roll small{font:700 8.5px/1.2 var(--f-title); letter-spacing:.2em; text-transform:uppercase; color:#a9a19d}
+.lun-roll u{text-decoration:none; font:400 17px/1.1 var(--f-display); letter-spacing:.08em; text-transform:uppercase; color:#f4eeeb}
+.lun-roll strong{font:700 13px/1.2 var(--f-title); letter-spacing:.04em; color:var(--k)}
+.lun-roll em{font:italic 400 14.5px/1.3 var(--f-quote); color:#c9c1bd}
+.lun-roll.is-wait{opacity:.75}
+.lun-clock{display:inline-flex; align-items:center; gap:10px; margin:6px 2px; padding:5px 14px 5px 5px; vertical-align:middle; border-radius:999px; background:#141111; box-shadow:inset 0 0 0 1px rgba(244,238,235,.18)}
+.lun-clock-svg{width:32px; height:32px}
+.lun-clock-svg path{fill:#231d1e; stroke:rgba(244,238,235,.5); stroke-width:.7}
+.lun-clock-svg path.on{fill:#ef2e41}
+.lun-clock b{font:400 15px/1.1 var(--f-display); letter-spacing:.06em; color:#f4eeeb}
+.lun-clock small{font:700 9px/1 var(--f-title); letter-spacing:.14em; color:#a9a19d}
+.lun-clock.is-full{box-shadow:inset 0 0 0 1px #ef2e41, 0 0 14px rgba(237,22,44,.4)}
+html.wg-light .lun-roll, html.wg-light .lun-clock{background:#f6f2ef}
+html.wg-light .lun-roll u, html.wg-light .lun-clock b{color:#1d1819}
 /* =====================================================================
    LUNATHION - componenti del motore: gioca come, il Registro
    personale (pannello di sinistra), il Messaggio di fuoco, i Prestavolti,
